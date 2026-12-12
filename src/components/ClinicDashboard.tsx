@@ -45,8 +45,16 @@ import {
   writeStoredSession,
   type AppLang,
   type AuthSession,
+  type HqScope,
 } from "@/lib/clinic-store";
+import BranchLiveModal from "@/components/BranchLiveModal";
 import BranchSidebar from "@/components/BranchSidebar";
+import {
+  HqAlertsAndClinicalPanel,
+  HqBranchStatusGrid,
+  HqPanelAgingCard,
+} from "@/components/HqPhase1Panels";
+import IdleLogoutGuard from "@/components/IdleLogoutGuard";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { STOCK_STATUS_LABEL, UI_TEXT } from "@/lib/i18n";
 import {
@@ -118,6 +126,10 @@ export default function ClinicDashboard() {
   const [loginTab, setLoginTab] = useState<"hq" | "branch" | "doctor">("hq");
   const [hqIdInput, setHqIdInput] = useState("HQ-ADMIN");
   const [hqPinInput, setHqPinInput] = useState("");
+  const [hqScopeInput, setHqScopeInput] = useState<HqScope>("super_admin");
+  const [inspectedBranch, setInspectedBranch] = useState<ClinicBranch | null>(
+    null
+  );
   const [loginBranchCode, setLoginBranchCode] = useState("AZH-001");
   const [loginStaffName, setLoginStaffName] = useState("Ms. Siti Aminah");
   const [loginStaffRole, setLoginStaffRole] = useState("Front Desk Clerk");
@@ -220,9 +232,28 @@ export default function ClinicDashboard() {
     };
   }, [router]);
 
-  const summary = useMemo(() => computeHqSummary(branches), [branches]);
-  const zoneStats = useMemo(() => computeZoneStats(branches), [branches]);
-  const stateStats = useMemo(() => computeStateStats(branches), [branches]);
+  const scopedBranches = useMemo(() => {
+    if (
+      session?.role === "hq" &&
+      session.hqScope === "regional_northern"
+    ) {
+      return branches.filter((b) => b.zone === "Northern");
+    }
+    return branches;
+  }, [branches, session]);
+
+  const summary = useMemo(
+    () => computeHqSummary(scopedBranches),
+    [scopedBranches]
+  );
+  const zoneStats = useMemo(
+    () => computeZoneStats(scopedBranches),
+    [scopedBranches]
+  );
+  const stateStats = useMemo(
+    () => computeStateStats(scopedBranches),
+    [scopedBranches]
+  );
   const allStates = useMemo(
     () => Array.from(new Set(branches.map((b) => b.state))).sort(),
     [branches]
@@ -265,9 +296,16 @@ export default function ClinicDashboard() {
       );
       return;
     }
+    const roleTitle =
+      hqScopeInput === "regional_northern"
+        ? "Pengurus Wilayah (Utara)"
+        : hqScopeInput === "finance"
+          ? "Kewangan HQ"
+          : "Super Admin HQ";
     const nextSession: AuthSession = {
       role: "hq",
-      userName: "Klinik Azhar HQ Admin",
+      userName: `Poliklinik Dr. Azhar — ${roleTitle}`,
+      hqScope: hqScopeInput,
     };
     setSession(nextSession);
     writeStoredSession(nextSession);
@@ -602,14 +640,18 @@ export default function ClinicDashboard() {
     {
       groupLabel: t.groupOperations,
       items: [
-        {
-          type: "tab",
-          id: "doctors",
-          label: t.navDoctors,
-          icon: Stethoscope,
-          badge: summary.totalDoctorsOnDuty,
-          badgeTone: "slate",
-        },
+        ...(session?.role === "hq" && session.hqScope === "finance"
+          ? []
+          : [
+              {
+                type: "tab" as const,
+                id: "doctors" as NavSection,
+                label: t.navDoctors,
+                icon: Stethoscope,
+                badge: summary.totalDoctorsOnDuty,
+                badgeTone: "slate" as const,
+              },
+            ]),
         {
           type: "tab",
           id: "patients",
@@ -1031,6 +1073,34 @@ export default function ClinicDashboard() {
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  {lang === "ms"
+                    ? "Tahap Akses HQ (RBAC Preview)"
+                    : "HQ Access Role (RBAC Preview)"}
+                </label>
+                <select
+                  value={hqScopeInput}
+                  onChange={(e) => setHqScopeInput(e.target.value as HqScope)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-blue-500 focus:outline-none"
+                >
+                  <option value="super_admin">
+                    {lang === "ms"
+                      ? "Super Admin HQ (Semua Cawangan & Modul)"
+                      : "Super Admin HQ (All Branches & Modules)"}
+                  </option>
+                  <option value="regional_northern">
+                    {lang === "ms"
+                      ? "Pengurus Wilayah Utara (Zon Utara Sahaja)"
+                      : "Regional Manager (Northern Zone Only)"}
+                  </option>
+                  <option value="finance">
+                    {lang === "ms"
+                      ? "Kewangan HQ (Tanpa Rekod Klinikal)"
+                      : "HQ Finance (No Clinical Records)"}
+                  </option>
+                </select>
+              </div>
               <div className="rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-[11px] text-slate-600">
                 Demo HQ: ID <strong>{DEMO_HQ_ID}</strong> • PIN{" "}
                 <strong>{DEMO_HQ_PIN}</strong>{" "}
@@ -1217,6 +1287,11 @@ export default function ClinicDashboard() {
             </div>
 
             <div className="flex items-center gap-2">
+              <IdleLogoutGuard
+                timeoutMinutes={session.role === "hq" ? 30 : 15}
+                lang={lang}
+                onIdleLogout={handleLogout}
+              />
               <LanguageSwitcher lang={lang} onChange={handleLanguageChange} />
               <button
                 type="button"
@@ -2004,6 +2079,18 @@ export default function ClinicDashboard() {
                       </div>
                     </div>
                   </section>
+
+                  <HqAlertsAndClinicalPanel
+                    branches={scopedBranches}
+                    lang={lang}
+                    hqScope={session.hqScope}
+                  />
+
+                  <HqBranchStatusGrid
+                    branches={scopedBranches}
+                    lang={lang}
+                    onSelectBranch={(b) => setInspectedBranch(b)}
+                  />
                 </>
               )}
 
@@ -2277,6 +2364,7 @@ export default function ClinicDashboard() {
                         ))}
                     </div>
                   </div>
+                  <HqPanelAgingCard lang={lang} />
                 </section>
               )}
 
@@ -2556,6 +2644,11 @@ export default function ClinicDashboard() {
           </div>
         </div>
       )}
+      <BranchLiveModal
+        branch={inspectedBranch}
+        lang={lang}
+        onClose={() => setInspectedBranch(null)}
+      />
     </div>
   );
 }

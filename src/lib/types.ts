@@ -5,6 +5,8 @@ export interface MedicineStockItem {
   quantity: number;
   unit: string;
   status: StockStatus;
+  batchNo?: string;
+  expiryDate?: string;
 }
 
 export interface UpdateLogEntry {

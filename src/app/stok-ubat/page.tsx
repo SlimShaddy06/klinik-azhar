@@ -39,6 +39,7 @@ import {
   type StockMovementRecord,
 } from "@/lib/clinic-store";
 import BranchSidebar from "@/components/BranchSidebar";
+import IdleLogoutGuard from "@/components/IdleLogoutGuard";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { STOCK_STATUS_LABEL, UI_TEXT } from "@/lib/i18n";
 import {
@@ -702,6 +703,11 @@ export default function MedicineStockPage() {
             </div>
 
             <div className="flex items-center gap-2">
+              <IdleLogoutGuard
+                timeoutMinutes={session.role === "hq" ? 30 : 15}
+                lang={lang}
+                onIdleLogout={handleLogout}
+              />
               <LanguageSwitcher lang={lang} onChange={handleLanguageChange} />
               <button
                 type="button"
@@ -767,11 +773,29 @@ export default function MedicineStockPage() {
                         <div className="text-sm font-semibold text-slate-900">
                           {med.name}
                         </div>
-                        <div className="text-xs text-slate-500">
-                          Remaining:{" "}
-                          <strong className="text-slate-800">
-                            {med.quantity} {med.unit}
-                          </strong>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                          <span>
+                            Remaining:{" "}
+                            <strong className="text-slate-800">
+                              {med.quantity} {med.unit}
+                            </strong>
+                          </span>
+                          {med.batchNo && (
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">
+                              {med.batchNo}
+                            </span>
+                          )}
+                          {med.expiryDate && (
+                            <span
+                              className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                med.expiryDate <= "2027-02-15"
+                                  ? "bg-amber-100 text-amber-800 ring-1 ring-amber-300"
+                                  : "bg-slate-100 text-slate-600"
+                              }`}
+                            >
+                              Exp: {med.expiryDate}
+                            </span>
+                          )}
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">

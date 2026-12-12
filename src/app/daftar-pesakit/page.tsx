@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   ClipboardList,
   Database,
+  Eye,
+  EyeOff,
   FileText,
   LogIn,
   LogOut,
@@ -19,8 +21,10 @@ import {
   X,
 } from "lucide-react";
 import BranchSidebar from "@/components/BranchSidebar";
+import IdleLogoutGuard from "@/components/IdleLogoutGuard";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {
+  maskIcNumber,
   readStoredBranches,
   readStoredLang,
   readStoredLogs,
@@ -88,6 +92,8 @@ export default function PatientRegistrationPage() {
   const [staffId, setStaffId] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"cash" | "online">("cash");
   const [complaint, setComplaint] = useState("");
+  const [showFullIc, setShowFullIc] = useState(false);
+  const [pdpaConsent, setPdpaConsent] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -487,6 +493,11 @@ export default function PatientRegistrationPage() {
             </div>
 
             <div className="flex items-center gap-2">
+              <IdleLogoutGuard
+                timeoutMinutes={15}
+                lang={lang}
+                onIdleLogout={handleLogout}
+              />
               <LanguageSwitcher lang={lang} onChange={handleLanguageChange} />
               <button
                 type="button"
@@ -734,6 +745,21 @@ export default function PatientRegistrationPage() {
                 />
               </div>
 
+              <label className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50/70 p-3 text-xs text-slate-700">
+                <input
+                  type="checkbox"
+                  required
+                  checked={pdpaConsent}
+                  onChange={(e) => setPdpaConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600"
+                />
+                <span>
+                  {lang === "ms"
+                    ? "Pesakit bersetuju maklumat peribadi & kesihatan direkodkan untuk tujuan rawatan klinik selaras dengan Akta Perlindungan Data Peribadi (PDPA 2010)."
+                    : "Patient consents to personal & health data processing for clinical care under the Personal Data Protection Act (PDPA 2010)."}
+                </span>
+              </label>
+
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
@@ -754,6 +780,23 @@ export default function PatientRegistrationPage() {
                     ? "Pesakit Sedia Ada (Isi Pantas)"
                     : "Returning Patients (Quick-Fill)"}
                 </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowFullIc((v) => !v)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  {showFullIc ? (
+                    <>
+                      <EyeOff className="h-3 w-3" />
+                      {lang === "ms" ? "Tutup IC" : "Mask IC"}
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="h-3 w-3" />
+                      {lang === "ms" ? "Papar IC" : "Show IC"}
+                    </>
+                  )}
+                </button>
               </div>
 
               <div className="relative mt-3">
@@ -784,7 +827,10 @@ export default function PatientRegistrationPage() {
                         {p.fullName}
                       </div>
                       <div className="font-mono text-[11px] text-slate-500">
-                        {p.icNumber} • {p.phone}
+                        {showFullIc
+                          ? p.icNumber
+                          : maskIcNumber(p.icNumber)}{" "}
+                        • {p.phone}
                       </div>
                     </div>
                     <span className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-blue-700">
@@ -829,7 +875,9 @@ export default function PatientRegistrationPage() {
                           {item.patientName}
                         </span>
                         <span className="rounded bg-slate-200 px-2 py-0.5 font-mono text-[11px] text-slate-700">
-                          {item.icNumber ?? "-"}
+                          {showFullIc
+                            ? item.icNumber ?? "-"
+                            : maskIcNumber(item.icNumber ?? "-")}
                         </span>
                         <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
                           {item.doctorName ?? "Doctor"}

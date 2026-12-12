@@ -252,6 +252,7 @@ export function deriveOverallStockStatus(
 function buildMedicineItems(index: number): MedicineStockItem[] {
   const isCritical = index % 29 === 0;
   const isLow = !isCritical && index % 12 === 0;
+  const nearExpiry = index % 11 === 0;
 
   return [
     {
@@ -259,24 +260,32 @@ function buildMedicineItems(index: number): MedicineStockItem[] {
       quantity: isCritical ? 8 : isLow ? 22 : 120 + (index % 80),
       unit: "boxes",
       status: isCritical ? "Critical" : isLow ? "Low" : "Sufficient",
+      batchNo: `PCM-${2400 + index}`,
+      expiryDate: nearExpiry ? "2027-01-15" : "2028-05-30",
     },
     {
       name: "Amoxicillin 500mg",
       quantity: isCritical ? 12 : isLow ? 18 : 85 + (index % 45),
       unit: "boxes",
       status: isCritical ? "Low" : isLow ? "Low" : "Sufficient",
+      batchNo: `AMX-${1900 + index}`,
+      expiryDate: index % 17 === 0 ? "2027-01-28" : "2027-11-20",
     },
     {
       name: "Cough Syrup",
       quantity: isLow ? 14 : 60 + (index % 40),
       unit: "bottles",
       status: isLow ? "Low" : "Sufficient",
+      batchNo: `CGH-${3100 + index}`,
+      expiryDate: "2027-09-15",
     },
     {
       name: "Chronic / Insulin Pack",
       quantity: isCritical ? 5 : 40 + (index % 30),
       unit: "packs",
       status: isCritical ? "Critical" : "Sufficient",
+      batchNo: `INS-${5200 + index}`,
+      expiryDate: nearExpiry ? "2027-01-20" : "2027-12-10",
     },
   ];
 }

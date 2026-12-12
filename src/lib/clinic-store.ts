@@ -12,16 +12,25 @@ import type {
   UpdateLogEntry,
 } from "./types";
 
+export type HqScope = "super_admin" | "regional_northern" | "finance";
+
 export type AuthSession =
-  | { role: "hq"; userName: string }
+  | { role: "hq"; userName: string; hqScope?: HqScope }
   | { role: "branch"; branchId: string; userName: string; userRole: string }
   | { role: "doctor"; branchId: string; doctorName: string }
   | null;
 
+export function maskIcNumber(ic: string): string {
+  const clean = ic.trim();
+  if (!clean || clean === "-") return "-";
+  if (clean.length <= 6) return clean;
+  return `${clean.slice(0, 6)}-**-****`;
+}
+
 export type AppLang = "en" | "ms";
 
 const SESSION_KEY = "klinik_azhar_session_v2";
-const BRANCHES_KEY = "klinik_azhar_branches_v4";
+const BRANCHES_KEY = "klinik_azhar_branches_v5";
 const LOGS_KEY = "klinik_azhar_logs_v2";
 const LANG_KEY = "klinik_azhar_lang_v1";
 const PANELS_KEY = "klinik_azhar_panels_v1";
