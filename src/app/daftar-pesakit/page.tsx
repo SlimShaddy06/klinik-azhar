@@ -28,22 +28,30 @@ import {
   readStoredPatientQueue,
   readStoredPatients,
   readStoredSession,
+  readStoredStockMovements,
+  writeStoredBranches,
   writeStoredLang,
   writeStoredLogs,
   writeStoredPatientQueueForBranch,
   writeStoredPatients,
   writeStoredSession,
+  writeStoredStockMovements,
   type AppLang,
   type AuthSession,
+  type StockMovementRecord,
 } from "@/lib/clinic-store";
 import { UI_TEXT } from "@/lib/i18n";
-import { generateInitialBranches } from "@/lib/mock-data";
+import {
+  deriveOverallStockStatus,
+  generateInitialBranches,
+} from "@/lib/mock-data";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import type {
   ClinicBranch,
   PanelCompany,
   PatientQueueItem,
   RegisteredPatient,
+  StockStatus,
   UpdateLogEntry,
 } from "@/lib/types";
 
@@ -283,6 +291,67 @@ export default function PatientRegistrationPage() {
       hour: "2-digit",
       minute: "2-digit",
     });
+    const nowDateTime = now.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    // Auto-deduct prescribed medicines from Branch Stock at check-out & payment
+    const prescribed = item.prescribedMedicines ?? [];
+    if (prescribed.length > 0) {
+      const updatedBranches = branches.map((b) => {
+        if (b.id !== loggedInBranch.id) return b;
+        const updatedMeds = b.medicineItems.map((med) => {
+          const match = prescribed.find((p) => p.name === med.name);
+          if (!match) return med;
+          const remaining = Math.max(0, med.quantity - match.quantity);
+          const newStatus: StockStatus =
+            remaining <= 10
+              ? "Critical"
+              : remaining <= 25
+                ? "Low"
+                : "Sufficient";
+          return { ...med, quantity: remaining, status: newStatus };
+        });
+        return {
+          ...b,
+          medicineItems: updatedMeds,
+          medicineStockStatus: deriveOverallStockStatus(updatedMeds),
+          updatedBy: session.userName,
+          updatedByRole: session.userRole,
+          lastUpdatedTime: nowDateTime,
+        };
+      });
+      setBranches(updatedBranches);
+      writeStoredBranches(updatedBranches);
+
+      const updatedBranchObj = updatedBranches.find(
+        (b) => b.id === loggedInBranch.id
+      );
+      const existingMovements = readStoredStockMovements();
+      const newMovements: StockMovementRecord[] = prescribed.map((m, i) => {
+        const remainingItem = updatedBranchObj?.medicineItems.find(
+          (med) => med.name === m.name
+        );
+        return {
+          id: `sm-chk-${now.getTime()}-${i}`,
+          branchId: loggedInBranch.id,
+          branchCode: loggedInBranch.code,
+          medicineName: m.name,
+          actionType: "taken",
+          quantityChanged: m.quantity,
+          remainingBalance: remainingItem?.quantity ?? 0,
+          unit: m.unit,
+          actorName: session.userName,
+          note: `Check-out & Payment: ${item.patientName} (${item.queueNumber})`,
+          dateTime: nowDateTime,
+        };
+      });
+      writeStoredStockMovements([...newMovements, ...existingMovements]);
+    }
 
     const nextQueue = queue.map((q) =>
       q.id === item.id
@@ -305,15 +374,15 @@ export default function PatientRegistrationPage() {
       branchName: loggedInBranch.name,
       updatedBy: session.userName,
       roleLabel: session.userRole,
-      summary: `Dispensed medicines & documents for ${item.patientName} (${item.queueNumber}), collected RM ${(item.feeRm ?? 0).toFixed(2)}`,
-      timestamp: nowTime,
+      summary: `Check-out & dispensed medicines for ${item.patientName} (${item.queueNumber}), collected RM ${(item.feeRm ?? 0).toFixed(2)}`,
+      timestamp: nowDateTime,
     };
     writeStoredLogs([logEntry, ...existingLogs]);
 
     setSuccessMsg(
       lang === "ms"
-        ? `Ubat, dokumen & bayaran RM ${(item.feeRm ?? 0).toFixed(2)} untuk ${item.patientName} (${item.queueNumber}) selesai dikemaskini!`
-        : `Medicines, documents & payment RM ${(item.feeRm ?? 0).toFixed(2)} for ${item.patientName} (${item.queueNumber}) completed!`
+        ? `Check-out & bayaran RM ${(item.feeRm ?? 0).toFixed(2)} untuk ${item.patientName} (${item.queueNumber}) selesai! Stok ubat telah ditolak & direkodkan.`
+        : `Check-out & payment RM ${(item.feeRm ?? 0).toFixed(2)} for ${item.patientName} (${item.queueNumber}) completed! Medicine stock auto-deducted & logged.`
     );
   };
 

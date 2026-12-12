@@ -29,7 +29,6 @@ import {
   readStoredPanelVisits,
   readStoredPatientQueue,
   readStoredSession,
-  readStoredStockMovements,
   writeStoredBranches,
   writeStoredConsultationsForBranch,
   writeStoredLang,
@@ -37,16 +36,11 @@ import {
   writeStoredPanelVisitsForBranch,
   writeStoredPatientQueueForBranch,
   writeStoredSession,
-  writeStoredStockMovements,
   type AppLang,
   type AuthSession,
-  type StockMovementRecord,
 } from "@/lib/clinic-store";
 import { STOCK_STATUS_LABEL, UI_TEXT } from "@/lib/i18n";
-import {
-  deriveOverallStockStatus,
-  generateInitialBranches,
-} from "@/lib/mock-data";
+import { generateInitialBranches } from "@/lib/mock-data";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import type {
   ClinicBranch,
@@ -214,24 +208,10 @@ export default function DoctorConsultationPage() {
     );
     const charge = Math.max(0, Number(feeRm));
 
-    // 1. Deduct prescribed medicines from Branch Stock & update patients + collection
+    // 1. Update patients today, collection & doctor on duty (stock is deducted on Counter Check-out)
     const updatedBranches = branches.map((b) => {
       if (b.id !== activeBranch.id) return b;
 
-      const updatedMedicines = b.medicineItems.map((item) => {
-        const prescribed = prescribedList.find((p) => p.name === item.name);
-        if (!prescribed) return item;
-        const remaining = Math.max(0, item.quantity - prescribed.quantity);
-        const newStatus: StockStatus =
-          remaining <= 10
-            ? "Critical"
-            : remaining <= 25
-              ? "Low"
-              : "Sufficient";
-        return { ...item, quantity: remaining, status: newStatus };
-      });
-
-      const overallStock = deriveOverallStockStatus(updatedMedicines);
       const doctorsUpdated = b.doctorsOnDuty.includes(activeDoctorName)
         ? b.doctorsOnDuty
         : [...b.doctorsOnDuty, activeDoctorName];
@@ -249,8 +229,6 @@ export default function DoctorConsultationPage() {
         onlineCollectionRm: b.onlineCollectionRm + addOnline,
         revenueTodayRm: b.revenueTodayRm + addCash + addOnline,
         doctorsOnDuty: doctorsUpdated,
-        medicineItems: updatedMedicines,
-        medicineStockStatus: overallStock,
         updatedBy: activeDoctorName,
         updatedByRole: "Doctor",
         lastUpdatedTime: nowTime,
@@ -329,39 +307,6 @@ export default function DoctorConsultationPage() {
       timestamp: nowTime,
     };
     writeStoredLogs([logEntry, ...existingLogs]);
-
-    if (prescribedList.length > 0) {
-      const updatedBranchObj = updatedBranches.find(
-        (b) => b.id === activeBranch.id
-      );
-      const nowDateTime = now.toLocaleString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-      const existingMovements = readStoredStockMovements();
-      const newMovements: StockMovementRecord[] = prescribedList.map((m, i) => {
-        const remainingItem = updatedBranchObj?.medicineItems.find(
-          (item) => item.name === m.name
-        );
-        return {
-          id: `sm-doc-${now.getTime()}-${i}`,
-          branchId: activeBranch.id,
-          branchCode: activeBranch.code,
-          medicineName: m.name,
-          actionType: "taken",
-          quantityChanged: m.quantity,
-          remainingBalance: remainingItem?.quantity ?? 0,
-          unit: m.unit,
-          actorName: activeDoctorName,
-          note: `Patient: ${patientName.trim()} (${diagnosis.trim()})`,
-          dateTime: nowDateTime,
-        };
-      });
-      writeStoredStockMovements([...newMovements, ...existingMovements]);
-    }
 
     // 5. Move patient to "ready_dispense" for Counter / Pharmacy Staff
     const updatedQueue: PatientQueueItem[] = activeQueueId
