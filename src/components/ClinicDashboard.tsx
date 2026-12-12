@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   Activity,
   Building2,
+  CalendarClock,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -18,11 +19,14 @@ import {
   LogOut,
   MapPin,
   Menu,
+  MessageSquare,
   Pill,
   Plus,
+  Receipt,
   Search,
   Settings,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
   Trash2,
   UserCheck,
@@ -95,7 +99,11 @@ type NavSection =
   | "collections"
   | "unreported"
   | "logs"
-  | "setup";
+  | "setup"
+  | "future_queue"
+  | "future_ai_ris"
+  | "future_einvoice"
+  | "future_growth";
 
 const DEMO_HQ_ID = "HQ-ADMIN";
 const DEMO_HQ_PIN = "HQ2026";
@@ -710,6 +718,58 @@ export default function ClinicDashboard() {
           id: "setup",
           label: t.navSetup,
           icon: Settings,
+        },
+      ],
+    },
+    {
+      groupLabel:
+        lang === "ms"
+          ? "Modul Akan Datang"
+          : "Upcoming Modules",
+      items: [
+        {
+          type: "tab",
+          id: "future_queue",
+          label:
+            lang === "ms"
+              ? "Temujanji & TV Giliran"
+              : "Appointments & Queue TV",
+          icon: CalendarClock,
+          badge: "Soon",
+          badgeTone: "slate",
+        },
+        {
+          type: "tab",
+          id: "future_ai_ris",
+          label:
+            lang === "ms"
+              ? "AI Klinikal & RIS"
+              : "Clinical AI & RIS",
+          icon: Sparkles,
+          badge: "Soon",
+          badgeTone: "slate",
+        },
+        {
+          type: "tab",
+          id: "future_einvoice",
+          label:
+            lang === "ms"
+              ? "e-Invois LHDN & Bayar"
+              : "LHDN e-Invoice & Pay",
+          icon: Receipt,
+          badge: "Soon",
+          badgeTone: "slate",
+        },
+        {
+          type: "tab",
+          id: "future_growth",
+          label:
+            lang === "ms"
+              ? "WhatsApp & Ganjaran"
+              : "WhatsApp & Loyalty",
+          icon: MessageSquare,
+          badge: "Soon",
+          badgeTone: "slate",
         },
       ],
     },
@@ -2505,6 +2565,146 @@ export default function ClinicDashboard() {
                   </ol>
                 </section>
               )}
+
+              {(activeNav === "future_queue" ||
+                activeNav === "future_ai_ris" ||
+                activeNav === "future_einvoice" ||
+                activeNav === "future_growth") && (() => {
+                const plannedMap = {
+                  future_queue: {
+                    title:
+                      lang === "ms"
+                        ? "Temujanji & Paparan TV Giliran Pintar"
+                        : "Patient Appointment & Smart Queue TV",
+                    desc:
+                      lang === "ms"
+                        ? "Menu perancangan masa depan (belum dibangunkan). Rujukan ciri daripada MedicalMet:"
+                        : "Planned future module menu (placeholder only). Feature blueprint from MedicalMet:",
+                    items:
+                      lang === "ms"
+                        ? [
+                            "Kalendar Temujanji Pesakit & Doktor (Tempahan Online)",
+                            "Sistem Giliran Pintar dengan Paparan Skrin TV di Ruang Menunggu",
+                            "Agihan Bilik Rawatan & Panggilan Pesakit Terus dari Doktor",
+                            "Borang Saringan Awal Pesakit (Intake Questionnaire) melalui Pautan Sebelum Hadir",
+                          ]
+                        : [
+                            "Online Patient & Doctor Appointment Calendar",
+                            "Smart Queue Numbering with Waiting Area TV Display Integration",
+                            "Room Assignment & Direct Doctor Call-Out",
+                            "Pre-Visit Patient Intake Questionnaire Link",
+                          ],
+                  },
+                  future_ai_ris: {
+                    title:
+                      lang === "ms"
+                        ? "AI Klinikal, Radiologi (RIS) & Carta Anatomi"
+                        : "Clinical AI Notes, Radiology (RIS) & Charts",
+                    desc:
+                      lang === "ms"
+                        ? "Menu perancangan masa depan (belum dibangunkan). Rujukan ciri daripada MedicalMet:"
+                        : "Planned future module menu (placeholder only). Feature blueprint from MedicalMet:",
+                    items:
+                      lang === "ms"
+                        ? [
+                            "Nota Rawatan AI (Transkripsi Suara & Ringkasan Automatik)",
+                            "Terjemahan Nota Rawatan AI ke PDF (untuk Tuntutan Insurans / Rujukan)",
+                            "Cadangan Ubat Berbantukan AI & Semakan Keselamatan Dos",
+                            "Sistem Radiologi (RIS) untuk X-Ray / Ultrasound / MRI & Carta Anatomi Digital",
+                          ]
+                        : [
+                            "AI Treatment Notes (Voice Transcription & Smart Summarization)",
+                            "AI Note Translation & Clean PDF Export",
+                            "AI Medicine Suggestions & Repeat Prescription Checks",
+                            "Radiology Information System (RIS) & Digital Anatomical Charts",
+                          ],
+                  },
+                  future_einvoice: {
+                    title:
+                      lang === "ms"
+                        ? "e-Invois LHDN (MyInvois), TPA & Gerbang Bayaran"
+                        : "LHDN e-Invoice (MyInvois), TPA & Online Payments",
+                    desc:
+                      lang === "ms"
+                        ? "Menu perancangan masa depan (belum dibangunkan). Rujukan ciri daripada MedicalMet:"
+                        : "Planned future module menu (placeholder only). Feature blueprint from MedicalMet:",
+                    items:
+                      lang === "ms"
+                        ? [
+                            "Integrasi API LHDN MyInvois (Pengesahan Masa Nyata & Kod QR pada Resit)",
+                            "Sokongan e-Invois Individu & B2C Walk-in Disatukan (Consolidated)",
+                            "Pengurusan Harga Panel TPA & Insurans Korporat",
+                            "Gerbang Bayaran Online (FPX / DuitNow QR) & Pelan Komisen Staf/Doktor",
+                          ]
+                        : [
+                            "LHDN MyInvois API Integration (Real-Time Validation & Receipt QR)",
+                            "Individual & Consolidated B2C Walk-in e-Invoicing",
+                            "TPA & Corporate Insurance Pricing Tiers",
+                            "Online Payment Gateway & Doctor/Staff Commission Plans",
+                          ],
+                  },
+                  future_growth: {
+                    title:
+                      lang === "ms"
+                        ? "Automasi WhatsApp, Aplikasi Pesakit & Kesetiaan"
+                        : "WhatsApp Automation, Patient App & Loyalty",
+                    desc:
+                      lang === "ms"
+                        ? "Menu perancangan masa depan (belum dibangunkan). Rujukan ciri daripada MedicalMet:"
+                        : "Planned future module menu (placeholder only). Feature blueprint from MedicalMet:",
+                    items:
+                      lang === "ms"
+                        ? [
+                            "Automasi WhatsApp & SMS (Peringatan Temujanji, Susulan Rawatan & Recall)",
+                            "Aplikasi Mudah Alih Pesakit (Semak Rekod, Resit, Surat & Temujanji Keluarga)",
+                            "Program Mata Ganjaran & Kesetiaan Pesakit (Loyalty Rewards)",
+                            "Kempen Pengekalan Pesakit & Ulasan Automatik",
+                          ]
+                        : [
+                            "WhatsApp & SMS Automation (Reminders, Follow-Ups & Recalls)",
+                            "Dedicated Patient Mobile App (Records, Invoices, Letters & Family)",
+                            "Patient Loyalty & Rewards Program",
+                            "Retention Campaigns & Automated Feedback",
+                          ],
+                  },
+                }[activeNav];
+
+                return (
+                  <section className="rounded-2xl border border-slate-300 border-t-4 border-t-blue-700 bg-white p-6 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-800 ring-1 ring-blue-200">
+                          {lang === "ms"
+                            ? "Menu Perancangan • Akan Datang"
+                            : "Planned Menu • Coming Soon"}
+                        </span>
+                        <h2 className="mt-2 text-lg font-bold text-slate-900">
+                          {plannedMap.title}
+                        </h2>
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {plannedMap.desc}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {plannedMap.items.map((item, idx) => (
+                        <div
+                          key={item}
+                          className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs"
+                        >
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-100 font-mono text-[11px] font-bold text-blue-800">
+                            {idx + 1}
+                          </span>
+                          <span className="font-semibold text-slate-800">
+                            {item}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })()}
 
             </>
           )}
