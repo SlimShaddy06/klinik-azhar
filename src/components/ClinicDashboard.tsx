@@ -916,9 +916,28 @@ export default function ClinicDashboard() {
             </div>
           </div>
 
+          {/* Mobile Hero Header (visible on phone/tablet) */}
+          <div className="bg-gradient-to-r from-teal-700 via-teal-800 to-slate-900 p-5 text-white lg:hidden">
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold text-teal-100 ring-1 ring-white/20">
+                <Activity className="h-3 w-3" />
+                500-Branch Network
+              </div>
+              <LanguageSwitcher lang={lang} onChange={handleLanguageChange} />
+            </div>
+            <h2 className="mt-3 text-lg font-bold tracking-tight text-white">
+              {t.appTitle}
+            </h2>
+            <p className="mt-1 text-[11px] leading-relaxed text-teal-100/90">
+              {lang === "ms"
+                ? "Sistem operasi bersepadu 500 cawangan: Staf Kaunter, Doktor, Stok Ubat, Panel & HQ."
+                : "Unified 500-branch clinic platform: Counter, Doctor, Stock, Panel & HQ."}
+            </p>
+          </div>
+
           {/* Right Login Card */}
-          <div className="p-6 sm:p-8 lg:col-span-7">
-          <div className="flex items-start justify-between gap-2 border-b border-slate-300 pb-4">
+          <div className="p-5 sm:p-8 lg:col-span-7">
+          <div className="hidden items-start justify-between gap-2 border-b border-slate-300 pb-4 lg:flex">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
                 <Stethoscope className="h-6 w-6" />
