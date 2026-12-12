@@ -387,6 +387,21 @@ export default function BranchLiveModal({
                               : `Walk-in (${q.paymentMethod})`}{" "}
                             • {q.diagnosis ?? q.complaint ?? "-"}
                           </div>
+                          <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5 font-mono text-[10px] text-slate-500">
+                            <span>
+                              {lang === "ms" ? "Daftar" : "Reg"}: {q.registeredAt} ({q.registeredBy})
+                            </span>
+                            {q.treatedAt && (
+                              <span className="text-blue-700">
+                                • {lang === "ms" ? "Rawat" : "Treated"}: {q.treatedAt} ({q.doctorName})
+                              </span>
+                            )}
+                            {q.completedAt && (
+                              <span className="text-emerald-700">
+                                • {lang === "ms" ? "Tutup" : "Closed"}: {q.completedAt} ({q.dispensedBy})
+                              </span>
+                            )}
+                          </div>
                         </div>
                         <span
                           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
