@@ -84,6 +84,7 @@ export default function PatientRegistrationPage() {
     "walk_in"
   );
   const [panelId, setPanelId] = useState("");
+  const [panelSearch, setPanelSearch] = useState("");
   const [staffId, setStaffId] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"cash" | "online">("cash");
   const [complaint, setComplaint] = useState("");
@@ -268,6 +269,7 @@ export default function PatientRegistrationPage() {
     setFullName("");
     setPhone("");
     setStaffId("");
+    setPanelSearch("");
     setComplaint("");
     setIcMatchStatus("idle");
     setSuccessMsg(
@@ -640,21 +642,76 @@ export default function PatientRegistrationPage() {
               </div>
 
               {patientType === "panel" && (
-                <div>
+                <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-50/75 p-3">
                   <label className="block text-xs font-semibold text-slate-700">
                     {lang === "ms" ? "Syarikat Panel" : "Panel Company"}
                   </label>
-                  <select
-                    value={panelId}
-                    onChange={(e) => setPanelId(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
-                  >
-                    {panels.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.companyName}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      value={panelSearch}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setPanelSearch(val);
+                        const q = val.trim().toLowerCase();
+                        const firstMatch = panels.find((p) =>
+                          p.companyName.toLowerCase().includes(q)
+                        );
+                        if (firstMatch) setPanelId(firstMatch.id);
+                      }}
+                      placeholder={
+                        lang === "ms"
+                          ? "Cari syarikat panel (contoh: Majlis Bandaraya, TNB, Petronas)..."
+                          : "Search panel company (e.g. Majlis Bandaraya, TNB, Petronas)..."
+                      }
+                      className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-8 pl-8 text-xs focus:border-teal-500 focus:outline-none"
+                    />
+                    {panelSearch && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPanelSearch("");
+                          if (panels[0]) setPanelId(panels[0].id);
+                        }}
+                        className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  {(() => {
+                    const q = panelSearch.trim().toLowerCase();
+                    const filteredPanels = panels.filter((p) =>
+                      p.companyName.toLowerCase().includes(q)
+                    );
+                    return (
+                      <select
+                        value={
+                          filteredPanels.some((p) => p.id === panelId)
+                            ? panelId
+                            : filteredPanels[0]?.id ?? ""
+                        }
+                        onChange={(e) => setPanelId(e.target.value)}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                      >
+                        {filteredPanels.length === 0 ? (
+                          <option value="">
+                            {lang === "ms"
+                              ? "Tiada syarikat panel sepadan"
+                              : "No matching panel company"}
+                          </option>
+                        ) : (
+                          filteredPanels.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.companyName}
+                            </option>
+                          ))
+                        )}
+                      </select>
+                    );
+                  })()}
                 </div>
               )}
 
