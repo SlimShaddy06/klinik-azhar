@@ -102,6 +102,8 @@ export default function DoctorConsultationPage() {
     "history" | "stock" | "treatments" | null
   >(null);
   const [stockSearch, setStockSearch] = useState("");
+  const [medPickerSearch, setMedPickerSearch] = useState("");
+  const [overridePatientInfo, setOverridePatientInfo] = useState(false);
   const [editingConsultId, setEditingConsultId] = useState<string | null>(null);
   const [lastSavedConsultId, setLastSavedConsultId] = useState<string | null>(
     null
@@ -419,6 +421,8 @@ export default function DoctorConsultationPage() {
     setMcGiven(false);
     setMcDays(1);
     setFeeRm(65);
+    setMedPickerSearch("");
+    setOverridePatientInfo(false);
     setSuccessMsg(
       existingConsult
         ? lang === "ms"
@@ -459,6 +463,8 @@ export default function DoctorConsultationPage() {
     setMcDays(c.mcDays || 1);
     setFeeRm(c.feeRm);
     setActiveInfoModal(null);
+    setMedPickerSearch("");
+    setOverridePatientInfo(false);
     setIsFormOpen(true);
   };
 
@@ -466,6 +472,8 @@ export default function DoctorConsultationPage() {
     setSuccessMsg("");
     setEditingConsultId(null);
     setActiveQueueId(q.id);
+    setMedPickerSearch("");
+    setOverridePatientInfo(false);
     setPatientName(q.patientName);
     setPatientType(q.patientType);
     if (q.panelId) setSelectedPanelId(q.panelId);
@@ -480,6 +488,8 @@ export default function DoctorConsultationPage() {
     setMcGiven(false);
     setMcDays(1);
     setFeeRm(65);
+    setMedPickerSearch("");
+    setOverridePatientInfo(false);
     setIsFormOpen(true);
   };
 
@@ -487,6 +497,8 @@ export default function DoctorConsultationPage() {
     setSuccessMsg("");
     setEditingConsultId(null);
     setActiveQueueId(null);
+    setMedPickerSearch("");
+    setOverridePatientInfo(true);
     setPatientName("");
     setPatientType("walk_in");
     setStaffId("");
@@ -498,6 +510,8 @@ export default function DoctorConsultationPage() {
     setMcGiven(false);
     setMcDays(1);
     setFeeRm(65);
+    setMedPickerSearch("");
+    setOverridePatientInfo(false);
     setIsFormOpen(true);
   };
 
@@ -916,108 +930,147 @@ export default function DoctorConsultationPage() {
                 </div>
               </div>
 
-              {/* Patient Info Row */}
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    {lang === "ms" ? "Nama Pesakit" : "Patient Name"}
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={patientName}
-                    onChange={(e) => setPatientName(e.target.value)}
-                    placeholder="Ahmad Faiz bin Roslan"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    {lang === "ms" ? "Jenis Pesakit" : "Patient Type"}
-                  </label>
-                  <div className="mt-1 grid grid-cols-2 rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs font-semibold">
-                    <button
-                      type="button"
-                      onClick={() => setPatientType("walk_in")}
-                      className={`rounded-md py-1.5 transition ${
-                        patientType === "walk_in"
-                          ? "bg-white text-teal-700 shadow-xs"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                    >
-                      Walk-in
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPatientType("panel")}
-                      className={`rounded-md py-1.5 transition ${
+              {/* Patient Info Row (Auto-filled from Counter Staff if queued) */}
+              {activeQueueId && !overridePatientInfo ? (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">
+                        {lang === "ms"
+                          ? "Didaftar Staf Kaunter:"
+                          : "Registered by Counter Staff:"}
+                      </span>{" "}
+                      <strong className="text-sm text-slate-900">
+                        {patientName}
+                      </strong>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 font-semibold ${
                         patientType === "panel"
-                          ? "bg-white text-teal-700 shadow-xs"
-                          : "text-slate-600 hover:text-slate-900"
+                          ? "bg-violet-100 text-violet-800 ring-1 ring-violet-300"
+                          : "bg-white text-slate-700 ring-1 ring-slate-300"
                       }`}
                     >
-                      Panel
-                    </button>
+                      {patientType === "panel"
+                        ? `Panel: ${
+                            panels.find((p) => p.id === selectedPanelId)
+                              ?.companyName ?? "Panel"
+                          }${staffId ? ` • ID: ${staffId}` : ""}`
+                        : `Walk-in (${paymentMethod === "online" ? "Online / QR" : "Cash"})`}
+                    </span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setOverridePatientInfo(true)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-teal-800 hover:bg-teal-100"
+                  >
+                    <Pencil className="h-3 w-3" />
+                    {lang === "ms" ? "Tukar Info" : "Edit Info"}
+                  </button>
                 </div>
-
-                {patientType === "panel" ? (
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700">
-                        {lang === "ms" ? "Syarikat Panel" : "Panel"}
-                      </label>
-                      <select
-                        value={selectedPanelId}
-                        onChange={(e) => setSelectedPanelId(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold focus:border-teal-500 focus:outline-none"
-                      >
-                        {panels.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.companyName}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-700">
-                        {lang === "ms" ? "ID Staf Panel" : "Staff ID"}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={staffId}
-                        onChange={(e) => setStaffId(e.target.value)}
-                        placeholder="MBS-1042"
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs focus:border-teal-500 focus:outline-none"
-                      />
-                    </div>
-                  </div>
-                ) : (
+              ) : (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700">
-                      {lang === "ms" ? "Kaedah Bayaran" : "Payment Method"}
+                      {lang === "ms" ? "Nama Pesakit" : "Patient Name"}
                     </label>
-                    <select
-                      value={paymentMethod}
-                      onChange={(e) =>
-                        setPaymentMethod(e.target.value as "cash" | "online")
-                      }
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
-                    >
-                      <option value="cash">
-                        {lang === "ms" ? "Tunai (Cash)" : "Cash"}
-                      </option>
-                      <option value="online">
-                        {lang === "ms"
-                          ? "Online / QR / Kad"
-                          : "Online / QR / Card"}
-                      </option>
-                    </select>
+                    <input
+                      type="text"
+                      required
+                      value={patientName}
+                      onChange={(e) => setPatientName(e.target.value)}
+                      placeholder="Ahmad Faiz bin Roslan"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                    />
                   </div>
-                )}
-              </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      {lang === "ms" ? "Jenis Pesakit" : "Patient Type"}
+                    </label>
+                    <div className="mt-1 grid grid-cols-2 rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs font-semibold">
+                      <button
+                        type="button"
+                        onClick={() => setPatientType("walk_in")}
+                        className={`rounded-md py-1.5 transition ${
+                          patientType === "walk_in"
+                            ? "bg-white text-teal-700 shadow-xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Walk-in
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPatientType("panel")}
+                        className={`rounded-md py-1.5 transition ${
+                          patientType === "panel"
+                            ? "bg-white text-teal-700 shadow-xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        Panel
+                      </button>
+                    </div>
+                  </div>
+
+                  {patientType === "panel" ? (
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          {lang === "ms" ? "Syarikat Panel" : "Panel"}
+                        </label>
+                        <select
+                          value={selectedPanelId}
+                          onChange={(e) => setSelectedPanelId(e.target.value)}
+                          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold focus:border-teal-500 focus:outline-none"
+                        >
+                          {panels.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.companyName}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          {lang === "ms" ? "ID Staf Panel" : "Staff ID"}
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={staffId}
+                          onChange={(e) => setStaffId(e.target.value)}
+                          placeholder="MBS-1042"
+                          className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs focus:border-teal-500 focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        {lang === "ms" ? "Kaedah Bayaran" : "Payment Method"}
+                      </label>
+                      <select
+                        value={paymentMethod}
+                        onChange={(e) =>
+                          setPaymentMethod(e.target.value as "cash" | "online")
+                        }
+                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                      >
+                        <option value="cash">
+                          {lang === "ms" ? "Tunai (Cash)" : "Cash"}
+                        </option>
+                        <option value="online">
+                          {lang === "ms"
+                            ? "Online / QR / Kad"
+                            : "Online / QR / Card"}
+                        </option>
+                      </select>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Diagnosis & Clinical Notes Side by Side */}
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -1064,35 +1117,93 @@ export default function DoctorConsultationPage() {
                       : "Medicines Dispensed (Auto-Deduct Stock)"}
                   </label>
 
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    <select
-                      value={pickMedName}
-                      onChange={(e) => setPickMedName(e.target.value)}
-                      className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-teal-500 focus:outline-none"
-                    >
-                      {activeBranch.medicineItems.map((m) => (
-                        <option key={m.name} value={m.name}>
-                          {m.name} ({lang === "ms" ? "Baki" : "Left"}:{" "}
-                          {m.quantity} {m.unit})
-                        </option>
-                      ))}
-                    </select>
+                  <div className="mt-2.5 relative">
+                    <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                     <input
-                      type="number"
-                      min={1}
-                      value={pickMedQty}
-                      onChange={(e) => setPickMedQty(Number(e.target.value))}
-                      className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-center text-sm font-bold focus:border-teal-500 focus:outline-none"
+                      type="text"
+                      value={medPickerSearch}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setMedPickerSearch(val);
+                        const q = val.trim().toLowerCase();
+                        const firstMatch = activeBranch.medicineItems.find(
+                          (m) => m.name.toLowerCase().includes(q)
+                        );
+                        if (firstMatch) setPickMedName(firstMatch.name);
+                      }}
+                      placeholder={
+                        lang === "ms"
+                          ? "Cari ubat untuk ditambah (contoh: Paracetamol, Cough)..."
+                          : "Search medicine to add (e.g. Paracetamol, Cough)..."
+                      }
+                      className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-8 pl-8 text-xs focus:border-teal-500 focus:outline-none"
                     />
-                    <button
-                      type="button"
-                      onClick={handleAddPrescribedMed}
-                      className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                      {t.add}
-                    </button>
+                    {medPickerSearch && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMedPickerSearch("");
+                          if (activeBranch.medicineItems[0]) {
+                            setPickMedName(activeBranch.medicineItems[0].name);
+                          }
+                        }}
+                        className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
+
+                  {(() => {
+                    const q = medPickerSearch.trim().toLowerCase();
+                    const filteredMeds = activeBranch.medicineItems.filter(
+                      (m) => m.name.toLowerCase().includes(q)
+                    );
+                    return (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        <select
+                          value={
+                            filteredMeds.some((m) => m.name === pickMedName)
+                              ? pickMedName
+                              : filteredMeds[0]?.name ?? ""
+                          }
+                          onChange={(e) => setPickMedName(e.target.value)}
+                          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-teal-500 focus:outline-none"
+                        >
+                          {filteredMeds.length === 0 ? (
+                            <option value="">
+                              {lang === "ms"
+                                ? "Tiada ubat sepadan"
+                                : "No matching medicine"}
+                            </option>
+                          ) : (
+                            filteredMeds.map((m) => (
+                              <option key={m.name} value={m.name}>
+                                {m.name} ({lang === "ms" ? "Baki" : "Left"}:{" "}
+                                {m.quantity} {m.unit})
+                              </option>
+                            ))
+                          )}
+                        </select>
+                        <input
+                          type="number"
+                          min={1}
+                          value={pickMedQty}
+                          onChange={(e) => setPickMedQty(Number(e.target.value))}
+                          className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-center text-sm font-bold focus:border-teal-500 focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          disabled={filteredMeds.length === 0}
+                          onClick={handleAddPrescribedMed}
+                          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-40"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          {t.add}
+                        </button>
+                      </div>
+                    );
+                  })()}
 
                   {prescribedList.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
