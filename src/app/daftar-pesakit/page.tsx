@@ -186,7 +186,10 @@ export default function PatientRegistrationPage() {
     if (!loggedInBranch || !session || session.role !== "branch") return;
 
     const now = new Date();
-    const nowTime = now.toLocaleTimeString("en-US", {
+    const nowDateTime = now.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
     });
@@ -210,7 +213,7 @@ export default function PatientRegistrationPage() {
       paymentMethod: patientType === "panel" ? "panel" : paymentMethod,
       complaint: complaint.trim() || "-",
       registeredBy: session.userName,
-      registeredAt: nowTime,
+      registeredAt: nowDateTime,
       status: "waiting_doctor",
     };
     const nextQueue = [...queue, newQueueItem];
@@ -266,7 +269,7 @@ export default function PatientRegistrationPage() {
       updatedBy: session.userName,
       roleLabel: session.userRole,
       summary: `Registered patient ${fullName.trim()} (${queueNumber}, ${patientType === "panel" ? `Panel: ${chosenPanel?.companyName}` : "Walk-in"})`,
-      timestamp: nowTime,
+      timestamp: nowDateTime,
     };
     writeStoredLogs([logEntry, ...existingLogs]);
 
@@ -295,10 +298,6 @@ export default function PatientRegistrationPage() {
   const handleCompleteDispenseAndPayment = (item: PatientQueueItem) => {
     if (!loggedInBranch || !session || session.role !== "branch") return;
     const now = new Date();
-    const nowTime = now.toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
     const nowDateTime = now.toLocaleString("en-GB", {
       day: "2-digit",
       month: "short",
@@ -367,7 +366,7 @@ export default function PatientRegistrationPage() {
             ...q,
             status: "completed" as const,
             dispensedBy: session.userName,
-            completedAt: nowTime,
+            completedAt: nowDateTime,
           }
         : q
     );
