@@ -208,6 +208,13 @@ export default function DoctorConsultationPage() {
       hour: "2-digit",
       minute: "2-digit",
     });
+    const nowDateTime = now.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const todayDate = now.toISOString().slice(0, 10);
     const todayDay = now.toLocaleDateString(
       lang === "ms" ? "ms-MY" : "en-US",
@@ -319,7 +326,7 @@ export default function DoctorConsultationPage() {
       mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
       feeRm: charge,
       paymentMethod: patientType === "panel" ? "panel" : paymentMethod,
-      timestamp: existingConsult ? existingConsult.timestamp : nowTime,
+      timestamp: existingConsult ? existingConsult.timestamp : nowDateTime,
     };
     const nextConsults = existingConsult
       ? consultations.map((c) => (c.id === existingConsult.id ? savedConsult : c))
@@ -337,7 +344,7 @@ export default function DoctorConsultationPage() {
       updatedBy: activeDoctorName,
       roleLabel: "Doctor",
       summary: `${existingConsult ? "Edited treatment" : "Treated"} ${patientName.trim()} (${diagnosis.trim()}) • Meds: ${medSummaryText} • RM ${charge.toFixed(2)} (${patientType === "panel" ? `Panel: ${selectedPanel?.companyName}` : paymentMethod})`,
-      timestamp: nowTime,
+      timestamp: nowDateTime,
     };
     writeStoredLogs([logEntry, ...existingLogs]);
 
@@ -370,7 +377,7 @@ export default function DoctorConsultationPage() {
                 mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
                 otherDocument,
                 feeRm: charge,
-                treatedAt: q.treatedAt ?? nowTime,
+                treatedAt: q.treatedAt ?? nowDateTime,
               }
             : q
         )
@@ -402,7 +409,7 @@ export default function DoctorConsultationPage() {
               mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
               otherDocument,
               feeRm: charge,
-              treatedAt: nowTime,
+              treatedAt: nowDateTime,
             },
           ];
 
