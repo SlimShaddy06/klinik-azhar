@@ -27,7 +27,7 @@ export default function LanguageSwitcher({
         onClick={() => onChange("en")}
         className={`rounded-md px-2 py-1 transition ${
           lang === "en"
-            ? "bg-white text-teal-700 shadow-xs"
+            ? "bg-white text-blue-700 shadow-xs"
             : "text-slate-600 hover:text-slate-900"
         }`}
       >
@@ -38,7 +38,7 @@ export default function LanguageSwitcher({
         onClick={() => onChange("ms")}
         className={`rounded-md px-2 py-1 transition ${
           lang === "ms"
-            ? "bg-white text-teal-700 shadow-xs"
+            ? "bg-white text-blue-700 shadow-xs"
             : "text-slate-600 hover:text-slate-900"
         }`}
       >

@@ -696,16 +696,17 @@ export default function ClinicDashboard() {
     return (
       <div className="flex h-full flex-col justify-between bg-white">
         <div>
-          <div className="flex items-center justify-between border-b border-teal-800/30 bg-gradient-to-r from-teal-700 to-emerald-700 px-5 py-4 text-white">
+          <div className="flex items-center justify-between border-b border-blue-900/30 bg-gradient-to-r from-blue-900 via-blue-800 to-emerald-700 px-5 py-4 text-white">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-xs">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-xs">
                 <Stethoscope className="h-5 w-5" />
+                <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-blue-900" />
               </div>
               <div>
                 <div className="text-sm font-bold tracking-tight text-white">
                   Klinik Azhar
                 </div>
-                <div className="text-[11px] font-medium text-teal-100">
+                <div className="text-[11px] font-medium text-blue-100">
                   {session.role === "hq"
                     ? t.hqAdminPortal
                     : `${lang === "ms" ? "Cawangan" : "Branch"} ${loggedInBranch?.code ?? ""}`}
@@ -715,7 +716,7 @@ export default function ClinicDashboard() {
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
-              className="rounded-lg p-1 text-teal-100 hover:bg-white/15 lg:hidden"
+              className="rounded-lg p-1 text-blue-100 hover:bg-white/15 lg:hidden"
             >
               <X className="h-5 w-5" />
             </button>
@@ -771,14 +772,14 @@ export default function ClinicDashboard() {
                         }}
                         className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition ${
                           isActive
-                            ? "bg-teal-50 font-semibold text-teal-800 ring-1 ring-teal-600/15"
+                            ? "bg-blue-50 font-semibold text-blue-800 ring-1 ring-blue-600/15"
                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                         }`}
                       >
                         <span className="flex items-center gap-2.5">
                           <Icon
                             className={`h-4 w-4 ${
-                              isActive ? "text-teal-600" : "text-slate-400"
+                              isActive ? "text-blue-600" : "text-slate-400"
                             }`}
                           />
                           {item.label}
@@ -851,19 +852,19 @@ export default function ClinicDashboard() {
 
   if (!session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 p-4 sm:p-6">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-4 sm:p-6">
         <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-white shadow-2xl lg:grid-cols-12">
           {/* Left Showcase Panel */}
-          <div className="hidden flex-col justify-between bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 p-8 text-white lg:col-span-5 lg:flex">
+          <div className="hidden flex-col justify-between bg-gradient-to-br from-blue-900 via-blue-800 to-emerald-800 p-8 text-white lg:col-span-5 lg:flex">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-teal-100 ring-1 ring-white/20">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-blue-100 ring-1 ring-white/20">
                 <Activity className="h-3.5 w-3.5" />
                 Poliklinik Dr. Azhar Network
               </div>
               <h2 className="mt-5 text-2xl font-bold tracking-tight text-white">
                 {t.appTitle}
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-teal-100/90">
+              <p className="mt-2 text-xs leading-relaxed text-blue-100/90">
                 {lang === "ms"
                   ? "Platform operasi bersepadu untuk rangkaian Poliklinik Dr. Azhar — dari pendaftaran kaunter, rawatan doktor, stok ubat, hingga tuntutan panel dan pemantauan HQ."
                   : "Unified clinical operations platform for Poliklinik Dr. Azhar network — connecting counter registration, doctor consultation, medicine stock, panel claims, and HQ monitoring."}
@@ -876,7 +877,7 @@ export default function ClinicDashboard() {
                       ? "1. Staf Kaunter → Doktor → Farmasi"
                       : "1. Counter Staff → Doctor → Pharmacy"}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-teal-100/80">
+                  <div className="mt-0.5 text-[11px] text-blue-100/80">
                     {lang === "ms"
                       ? "Semak IC pesakit, giliran rawatan, preskripsi, MC & kutipan bayaran secara terus."
                       : "IC lookup, live queue, doctor notes, MC issuance & payment collection."}
@@ -888,7 +889,7 @@ export default function ClinicDashboard() {
                       ? "2. Stok Ubat & Tuntutan Panel Automatik"
                       : "2. Live Medicine Stock & Panel Claims"}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-teal-100/80">
+                  <div className="mt-0.5 text-[11px] text-blue-100/80">
                     {lang === "ms"
                       ? "Stok ditolak automatik selepas rawatan & bil panel dijana terus."
                       : "Auto-deducted stock per consultation & instant monthly panel email claims."}
@@ -900,7 +901,7 @@ export default function ClinicDashboard() {
                       ? "3. HQ Command Center (Semua Cawangan)"
                       : "3. HQ Command Center (All Branches)"}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-teal-100/80">
+                  <div className="mt-0.5 text-[11px] text-blue-100/80">
                     {lang === "ms"
                       ? "Pantau jumlah pesakit, kutipan tunai/online & audit log seluruh rangkaian."
                       : "Monitor attendance, cash/online revenue & live audit logs across all branches."}
@@ -909,7 +910,7 @@ export default function ClinicDashboard() {
               </div>
             </div>
 
-            <div className="border-t border-white/15 pt-4 text-[11px] text-teal-100/80">
+            <div className="border-t border-white/15 pt-4 text-[11px] text-blue-100/80">
               {lang === "ms"
                 ? "Mod Demo Aktif • Pilih peranan di sebelah untuk mula"
                 : "Demo Mode Active • Select a role on the right to start"}
@@ -917,9 +918,9 @@ export default function ClinicDashboard() {
           </div>
 
           {/* Mobile Hero Header (visible on phone/tablet) */}
-          <div className="bg-gradient-to-r from-teal-700 via-teal-800 to-slate-900 p-5 text-white lg:hidden">
+          <div className="bg-gradient-to-r from-blue-900 via-blue-800 to-emerald-700 p-5 text-white lg:hidden">
             <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold text-teal-100 ring-1 ring-white/20">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold text-blue-100 ring-1 ring-white/20">
                 <Activity className="h-3 w-3" />
                 Poliklinik Dr. Azhar Network
               </div>
@@ -928,7 +929,7 @@ export default function ClinicDashboard() {
             <h2 className="mt-3 text-lg font-bold tracking-tight text-white">
               {t.appTitle}
             </h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-teal-100/90">
+            <p className="mt-1 text-[11px] leading-relaxed text-blue-100/90">
               {lang === "ms"
                 ? "Sistem operasi bersepadu Poliklinik Dr. Azhar: Staf Kaunter, Doktor, Stok Ubat, Panel & HQ."
                 : "Unified Poliklinik Dr. Azhar platform: Counter, Doctor, Stock, Panel & HQ."}
@@ -939,7 +940,7 @@ export default function ClinicDashboard() {
           <div className="p-5 sm:p-8 lg:col-span-7">
           <div className="hidden items-start justify-between gap-2 border-b border-slate-300 pb-4 lg:flex">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
                 <Stethoscope className="h-6 w-6" />
               </div>
               <div>
@@ -961,7 +962,7 @@ export default function ClinicDashboard() {
               }}
               className={`rounded-lg py-2 transition ${
                 loginTab === "hq"
-                  ? "bg-white text-teal-700 shadow-xs"
+                  ? "bg-white text-blue-700 shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -975,7 +976,7 @@ export default function ClinicDashboard() {
               }}
               className={`rounded-lg py-2 transition ${
                 loginTab === "branch"
-                  ? "bg-white text-teal-700 shadow-xs"
+                  ? "bg-white text-blue-700 shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -989,7 +990,7 @@ export default function ClinicDashboard() {
               }}
               className={`rounded-lg py-2 transition ${
                 loginTab === "doctor"
-                  ? "bg-white text-teal-700 shadow-xs"
+                  ? "bg-white text-blue-700 shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -1014,7 +1015,7 @@ export default function ClinicDashboard() {
                   required
                   value={hqIdInput}
                   onChange={(e) => setHqIdInput(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -1027,7 +1028,7 @@ export default function ClinicDashboard() {
                   value={hqPinInput}
                   onChange={(e) => setHqPinInput(e.target.value)}
                   placeholder={t.hqPinPlaceholder}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="rounded-lg border border-slate-300 bg-slate-50 p-2.5 text-[11px] text-slate-600">
@@ -1039,7 +1040,7 @@ export default function ClinicDashboard() {
                     setHqIdInput(DEMO_HQ_ID);
                     setHqPinInput(DEMO_HQ_PIN);
                   }}
-                  className="ml-1 font-semibold text-teal-700 underline"
+                  className="ml-1 font-semibold text-blue-700 underline"
                 >
                   {t.autoFill}
                 </button>
@@ -1067,7 +1068,7 @@ export default function ClinicDashboard() {
                   value={loginBranchCode}
                   onChange={(e) => setLoginBranchCode(e.target.value)}
                   placeholder={t.branchCodePlaceholder}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -1079,7 +1080,7 @@ export default function ClinicDashboard() {
                   required
                   value={loginStaffName}
                   onChange={(e) => setLoginStaffName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -1091,7 +1092,7 @@ export default function ClinicDashboard() {
                   required
                   value={loginStaffRole}
                   onChange={(e) => setLoginStaffRole(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <p className="text-[11px] text-slate-500">
@@ -1099,7 +1100,7 @@ export default function ClinicDashboard() {
               </p>
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 <LogIn className="h-4 w-4" />
                 {t.signInBranch}
@@ -1120,7 +1121,7 @@ export default function ClinicDashboard() {
                   value={loginBranchCode}
                   onChange={(e) => setLoginBranchCode(e.target.value)}
                   placeholder={t.branchCodePlaceholder}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -1133,7 +1134,7 @@ export default function ClinicDashboard() {
                   value={loginDoctorName}
                   onChange={(e) => setLoginDoctorName(e.target.value)}
                   placeholder="Dr. Azharul Nizam"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <p className="text-[11px] text-slate-500">
@@ -1143,7 +1144,7 @@ export default function ClinicDashboard() {
               </p>
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 <Stethoscope className="h-4 w-4" />
                 {lang === "ms" ? "Log Masuk Doktor" : "Sign In as Doctor"}
@@ -1249,7 +1250,7 @@ export default function ClinicDashboard() {
                       HQ Admin dashboard.
                     </p>
                   </div>
-                  <span className="rounded-full bg-teal-50 px-3 py-1 font-mono text-xs font-bold text-teal-700">
+                  <span className="rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-bold text-blue-700">
                     {loggedInBranch.code}
                   </span>
                 </div>
@@ -1272,7 +1273,7 @@ export default function ClinicDashboard() {
                       required
                       value={formUpdaterName}
                       onChange={(e) => setFormUpdaterName(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1284,7 +1285,7 @@ export default function ClinicDashboard() {
                       required
                       value={formUpdaterRole}
                       onChange={(e) => setFormUpdaterRole(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1301,7 +1302,7 @@ export default function ClinicDashboard() {
                       required
                       value={formPatients}
                       onChange={(e) => setFormPatients(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1314,7 +1315,7 @@ export default function ClinicDashboard() {
                       required
                       value={formCashRm}
                       onChange={(e) => setFormCashRm(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1327,7 +1328,7 @@ export default function ClinicDashboard() {
                       required
                       value={formOnlineRm}
                       onChange={(e) => setFormOnlineRm(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1343,7 +1344,7 @@ export default function ClinicDashboard() {
                         key={doc}
                         className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-800 ring-1 ring-slate-300"
                       >
-                        <Stethoscope className="h-3.5 w-3.5 text-teal-600" />
+                        <Stethoscope className="h-3.5 w-3.5 text-blue-600" />
                         {doc}
                         <button
                           type="button"
@@ -1361,7 +1362,7 @@ export default function ClinicDashboard() {
                       value={newDoctorName}
                       onChange={(e) => setNewDoctorName(e.target.value)}
                       placeholder="Add doctor name (e.g. Dr. Razif)"
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-teal-500 focus:outline-none"
+                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-blue-500 focus:outline-none"
                     />
                     <button
                       type="button"
@@ -1405,7 +1406,7 @@ export default function ClinicDashboard() {
                                 Number(e.target.value)
                               )
                             }
-                            className="w-20 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                            className="w-20 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-sm font-semibold focus:border-blue-500 focus:outline-none"
                           />
                           <select
                             value={med.status}
@@ -1438,7 +1439,7 @@ export default function ClinicDashboard() {
                     value={formNotes}
                     onChange={(e) => setFormNotes(e.target.value)}
                     placeholder="Example: Requesting cough syrup restock tomorrow..."
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1454,7 +1455,7 @@ export default function ClinicDashboard() {
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-700"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     Save &amp; Send to HQ
@@ -1466,7 +1467,7 @@ export default function ClinicDashboard() {
               <div className="space-y-4 lg:col-span-4">
                 <form
                   onSubmit={handleRegisterPatientToQueue}
-                  className="space-y-3 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-5 shadow-xs"
+                  className="space-y-3 rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-5 shadow-xs"
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-slate-900">
@@ -1474,7 +1475,7 @@ export default function ClinicDashboard() {
                         ? "Daftar Pesakit ke Bilik Doktor"
                         : "Register Patient to Doctor Queue"}
                     </h3>
-                    <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-teal-700">
+                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700">
                       {patientQueue.filter((q) => q.status === "waiting_doctor").length}{" "}
                       {lang === "ms" ? "menunggu" : "waiting"}
                     </span>
@@ -1496,7 +1497,7 @@ export default function ClinicDashboard() {
                       value={qPatientName}
                       onChange={(e) => setQPatientName(e.target.value)}
                       placeholder="Ahmad Faiz bin Roslan"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
@@ -1589,7 +1590,7 @@ export default function ClinicDashboard() {
                           ? "Demam & batuk"
                           : "Fever & cough"
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
@@ -1619,7 +1620,7 @@ export default function ClinicDashboard() {
                             className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs"
                           >
                             <span className="truncate font-semibold text-slate-800">
-                              <span className="mr-1.5 font-mono text-teal-700">
+                              <span className="mr-1.5 font-mono text-blue-700">
                                 {q.queueNumber}
                               </span>
                               {q.patientName}
@@ -1652,7 +1653,7 @@ export default function ClinicDashboard() {
                               {log.timestamp}
                             </span>
                           </div>
-                          <div className="text-[11px] text-teal-700">
+                          <div className="text-[11px] text-blue-700">
                             {log.roleLabel}
                           </div>
                           <p className="mt-1 text-slate-600">{log.summary}</p>
@@ -1678,7 +1679,7 @@ export default function ClinicDashboard() {
               {activeNav === "overview" && (
                 <>
                   {/* Executive Healthcare Group Banner (Pantai / Metro Hospital Style) */}
-                  <section className="rounded-2xl border border-slate-300 bg-gradient-to-r from-slate-900 via-slate-800 to-teal-900 p-5 text-white shadow-sm">
+                  <section className="rounded-2xl border border-slate-300 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900 p-5 text-white shadow-sm">
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                       <div>
                         <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-300 ring-1 ring-emerald-400/30">
@@ -1718,7 +1719,7 @@ export default function ClinicDashboard() {
                         </button>
                         <Link
                           href="/stok-ubat"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-teal-500 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-teal-400"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-400"
                         >
                           <Pill className="h-3.5 w-3.5" />
                           {t.medicineStock}
@@ -1729,12 +1730,12 @@ export default function ClinicDashboard() {
 
                   {/* 4 Hospital-Grade HQ KPI Cards */}
                   <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <div className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-5 shadow-xs">
+                    <div className="rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-5 shadow-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                           {t.kpiPatients}
                         </span>
-                        <span className="rounded-lg bg-teal-50 p-2 text-teal-600">
+                        <span className="rounded-lg bg-blue-50 p-2 text-blue-600">
                           <Users className="h-4 w-4" />
                         </span>
                       </div>
@@ -1812,7 +1813,7 @@ export default function ClinicDashboard() {
                     <button
                       type="button"
                       onClick={() => setActiveNav("logs")}
-                      className="rounded-2xl border border-slate-300 border-t-4 border-t-sky-600 bg-white p-5 text-left shadow-xs transition hover:border-teal-400"
+                      className="rounded-2xl border border-slate-300 border-t-4 border-t-sky-600 bg-white p-5 text-left shadow-xs transition hover:border-blue-400"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -1838,7 +1839,7 @@ export default function ClinicDashboard() {
                           className="h-full rounded-full bg-sky-600"
                         />
                       </div>
-                      <p className="mt-1.5 text-xs font-medium text-teal-700">
+                      <p className="mt-1.5 text-xs font-medium text-blue-700">
                         {t.viewLogsLink}
                       </p>
                     </button>
@@ -1858,13 +1859,13 @@ export default function ClinicDashboard() {
                           }}
                           className={`rounded-xl border p-3.5 text-left transition ${
                             active
-                              ? "border-teal-500 bg-teal-50/70 ring-2 ring-teal-500/20"
+                              ? "border-blue-500 bg-blue-50/70 ring-2 ring-blue-500/20"
                               : "border-slate-300 bg-white hover:border-slate-400"
                           }`}
                         >
                           <div className="flex items-center justify-between">
                             <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-800">
-                              <MapPin className="h-3.5 w-3.5 text-teal-600" />
+                              <MapPin className="h-3.5 w-3.5 text-blue-600" />
                               {z.zone}
                             </span>
                             <span className="text-[11px] text-slate-500">
@@ -1895,7 +1896,7 @@ export default function ClinicDashboard() {
                       <div className="flex items-center justify-between">
                         <div>
                           <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                            <History className="h-4 w-4 text-teal-600" />
+                            <History className="h-4 w-4 text-blue-600" />
                             Recent Branch Updates (Who Updated)
                           </h2>
                           <p className="text-xs text-slate-500">
@@ -1906,7 +1907,7 @@ export default function ClinicDashboard() {
                         <button
                           type="button"
                           onClick={() => setActiveNav("logs")}
-                          className="text-xs font-semibold text-teal-700 hover:underline"
+                          className="text-xs font-semibold text-blue-700 hover:underline"
                         >
                           View All
                         </button>
@@ -1920,7 +1921,7 @@ export default function ClinicDashboard() {
                           >
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 text-sm">
-                                <span className="font-mono text-xs font-bold text-teal-700">
+                                <span className="font-mono text-xs font-bold text-blue-700">
                                   {log.branchCode}
                                 </span>
                                 <span className="font-semibold text-slate-900">
@@ -1954,7 +1955,7 @@ export default function ClinicDashboard() {
                               setStateFilter("all");
                               setPage(1);
                             }}
-                            className="text-xs font-semibold text-teal-700 hover:underline"
+                            className="text-xs font-semibold text-blue-700 hover:underline"
                           >
                             Reset
                           </button>
@@ -1973,7 +1974,7 @@ export default function ClinicDashboard() {
                               }}
                               className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left transition ${
                                 isSelected
-                                  ? "border-teal-500 bg-teal-50/70"
+                                  ? "border-blue-500 bg-blue-50/70"
                                   : "border-slate-300 bg-slate-50/60 hover:bg-slate-50"
                               }`}
                             >
@@ -2034,7 +2035,7 @@ export default function ClinicDashboard() {
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-teal-700">
+                              <span className="font-mono text-xs font-bold text-blue-700">
                                 {b.code}
                               </span>
                               <span className="text-sm font-semibold text-slate-900">
@@ -2125,7 +2126,7 @@ export default function ClinicDashboard() {
                             onClick={() => setPatientPeriod(tab.id)}
                             className={`rounded-lg px-3.5 py-1.5 transition ${
                               patientPeriod === tab.id
-                                ? "bg-white text-teal-700 shadow-xs"
+                                ? "bg-white text-blue-700 shadow-xs"
                                 : "text-slate-600 hover:text-slate-900"
                             }`}
                           >
@@ -2148,7 +2149,7 @@ export default function ClinicDashboard() {
                         <div className="text-xs font-semibold uppercase text-slate-500">
                           Average / Active Branch
                         </div>
-                        <div className="mt-2 text-2xl font-bold text-teal-700">
+                        <div className="mt-2 text-2xl font-bold text-blue-700">
                           {avgPerBranch.toLocaleString("en-US")} patients
                         </div>
                       </div>
@@ -2181,7 +2182,7 @@ export default function ClinicDashboard() {
                               </span>
                               <div>
                                 <div className="text-sm font-semibold text-slate-900">
-                                  <span className="mr-2 font-mono text-xs text-teal-700">
+                                  <span className="mr-2 font-mono text-xs text-blue-700">
                                     {b.code}
                                   </span>
                                   {b.name}
@@ -2237,7 +2238,7 @@ export default function ClinicDashboard() {
                       <div className="text-xs font-semibold uppercase text-slate-500">
                         Online / QR / Card
                       </div>
-                      <div className="mt-2 text-2xl font-bold text-teal-700">
+                      <div className="mt-2 text-2xl font-bold text-blue-700">
                         RM {summary.totalOnlineRm.toLocaleString("en-US")}
                       </div>
                     </div>
@@ -2256,7 +2257,7 @@ export default function ClinicDashboard() {
                             className="flex flex-wrap items-center justify-between gap-3 py-3"
                           >
                             <div>
-                              <span className="mr-2 font-mono text-xs font-bold text-teal-700">
+                              <span className="mr-2 font-mono text-xs font-bold text-blue-700">
                                 {b.code}
                               </span>
                               <span className="text-sm font-semibold text-slate-900">
@@ -2300,7 +2301,7 @@ export default function ClinicDashboard() {
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-teal-700">
+                              <span className="font-mono text-xs font-bold text-blue-700">
                                 {b.code}
                               </span>
                               <span className="text-sm font-semibold text-slate-900">
@@ -2345,14 +2346,14 @@ export default function ClinicDashboard() {
                       >
                         <div>
                           <div className="flex items-center gap-2 text-sm">
-                            <span className="font-mono text-xs font-bold text-teal-700">
+                            <span className="font-mono text-xs font-bold text-blue-700">
                               {log.branchCode}
                             </span>
                             <span className="font-semibold text-slate-900">
                               {log.branchName}
                             </span>
                             <span className="text-slate-400">•</span>
-                            <span className="font-semibold text-teal-700">
+                            <span className="font-semibold text-blue-700">
                               {log.updatedBy}
                             </span>
                             <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">
@@ -2429,7 +2430,7 @@ export default function ClinicDashboard() {
             <div className="flex items-start justify-between border-b border-slate-300 p-5">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-teal-700">
+                  <span className="font-mono text-xs font-bold text-blue-700">
                     {selectedBranch.code}
                   </span>
                   <span
@@ -2471,7 +2472,7 @@ export default function ClinicDashboard() {
                 </div>
                 <div className="rounded-xl border border-slate-300 p-3">
                   <div className="text-[11px] text-slate-500">Online/QR</div>
-                  <div className="mt-1 text-lg font-bold text-teal-700">
+                  <div className="mt-1 text-lg font-bold text-blue-700">
                     RM{" "}
                     {selectedBranch.onlineCollectionRm.toLocaleString("en-US")}
                   </div>
@@ -2486,7 +2487,7 @@ export default function ClinicDashboard() {
                   {selectedBranch.doctorsOnDuty.map((doc) => (
                     <span
                       key={doc}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800"
                     >
                       <Stethoscope className="h-3.5 w-3.5" />
                       {doc}

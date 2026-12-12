@@ -486,7 +486,7 @@ export default function MedicineStockPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
         <div className="w-full max-w-md rounded-2xl border border-slate-300 bg-white p-6 text-center shadow-xl">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-teal-600 text-white">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
             <Pill className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-lg font-bold text-slate-900">
@@ -498,7 +498,7 @@ export default function MedicineStockPage() {
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             <LogIn className="h-4 w-4" />
             Go to Sign In Page
@@ -528,14 +528,14 @@ export default function MedicineStockPage() {
       <div>
         <div className="flex items-center justify-between border-b border-slate-300 px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
               <Stethoscope className="h-5 w-5" />
             </div>
             <div>
               <div className="text-sm font-bold tracking-tight text-slate-900">
                 Klinik Azhar
               </div>
-              <div className="text-[11px] font-medium text-teal-700">
+              <div className="text-[11px] font-medium text-blue-700">
                 {session.role === "hq"
                   ? "HQ Admin Portal"
                   : `Branch ${loggedInBranch?.code ?? ""}`}
@@ -573,10 +573,10 @@ export default function MedicineStockPage() {
           </Link>
           <Link
             href="/stok-ubat"
-            className="flex w-full items-center justify-between rounded-xl bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-800 ring-1 ring-teal-600/15"
+            className="flex w-full items-center justify-between rounded-xl bg-blue-50 px-3 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-blue-600/15"
           >
             <span className="flex items-center gap-2.5">
-              <Pill className="h-4 w-4 text-teal-600" />
+              <Pill className="h-4 w-4 text-blue-600" />
               {t.medicineStock}
             </span>
             {session.role === "hq" && (
@@ -720,9 +720,9 @@ export default function MedicineStockPage() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <form
                 onSubmit={handleSaveBranchStock}
-                className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-6 shadow-sm lg:col-span-8"
+                className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-6 shadow-sm lg:col-span-8"
               >
-                <div className="-mx-6 -mt-6 flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white px-6 py-4">
+                <div className="-mx-6 -mt-6 flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-blue-50/75 via-slate-50 to-white px-6 py-4">
                   <div>
                     <h2 className="text-base font-bold text-slate-900">
                       {lang === "ms"
@@ -736,11 +736,11 @@ export default function MedicineStockPage() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="rounded-full bg-teal-50 px-3 py-1 font-mono text-xs font-bold text-teal-700 ring-1 ring-teal-200">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-bold text-blue-700 ring-1 ring-blue-200">
                       {loggedInBranch.code}
                     </span>
                     <div className="mt-1 flex items-center justify-end gap-1 text-[11px] font-medium text-slate-500">
-                      <Clock className="h-3 w-3 text-teal-600" />
+                      <Clock className="h-3 w-3 text-blue-600" />
                       <span>
                         {lang === "ms" ? "Kemaskini:" : "Updated:"}{" "}
                         {loggedInBranch.lastUpdatedTime} (
@@ -871,7 +871,7 @@ export default function MedicineStockPage() {
                 <div className="flex justify-end pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     Save Stock to HQ
@@ -901,7 +901,7 @@ export default function MedicineStockPage() {
                     <select
                       value={takeMedName}
                       onChange={(e) => setTakeMedName(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-blue-500 focus:outline-none"
                     >
                       {branchMedicines.map((m) => (
                         <option key={m.name} value={m.name}>
@@ -922,7 +922,7 @@ export default function MedicineStockPage() {
                         required
                         value={takeQty}
                         onChange={(e) => setTakeQty(Number(e.target.value))}
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:border-teal-500 focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:border-blue-500 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -935,7 +935,7 @@ export default function MedicineStockPage() {
                         value={takeBy}
                         onChange={(e) => setTakeBy(e.target.value)}
                         placeholder={session.userName}
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-teal-500 focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -952,7 +952,7 @@ export default function MedicineStockPage() {
                           ? "Contoh: Pesakit kaunter / Bilik Doktor 1"
                           : "Example: Counter dispensing / Consultation Room 1"
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <button
@@ -985,7 +985,7 @@ export default function MedicineStockPage() {
                       value={newMedName}
                       onChange={(e) => setNewMedName(e.target.value)}
                       placeholder="Example: Loratadine 10mg"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -999,7 +999,7 @@ export default function MedicineStockPage() {
                         required
                         value={newMedQty}
                         onChange={(e) => setNewMedQty(Number(e.target.value))}
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1011,7 +1011,7 @@ export default function MedicineStockPage() {
                         required
                         value={newMedUnit}
                         onChange={(e) => setNewMedUnit(e.target.value)}
-                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1076,12 +1076,12 @@ export default function MedicineStockPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-5 shadow-sm">
+                <div className="rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                       Tracked Medicines
                     </span>
-                    <Building2 className="h-4 w-4 text-teal-600" />
+                    <Building2 className="h-4 w-4 text-blue-600" />
                   </div>
                   <div className="mt-3 text-3xl font-bold text-slate-900">
                     {allMedicineNames.length}
@@ -1093,8 +1093,8 @@ export default function MedicineStockPage() {
               </section>
 
               {/* 500-Branch Medicine Stock Table */}
-              <section className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white shadow-sm">
-                <div className="rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white p-5">
+              <section className="rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white shadow-sm">
+                <div className="rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-blue-50/75 via-slate-50 to-white p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h2 className="text-base font-bold text-slate-900">
@@ -1114,7 +1114,7 @@ export default function MedicineStockPage() {
                             setPage(1);
                           }}
                           placeholder="Search code, branch, medicine..."
-                          className="w-56 rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-sm focus:border-teal-500 focus:outline-none"
+                          className="w-56 rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-sm focus:border-blue-500 focus:outline-none"
                         />
                       </div>
 
@@ -1124,7 +1124,7 @@ export default function MedicineStockPage() {
                           setMedicineFilter(e.target.value);
                           setPage(1);
                         }}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-teal-500 focus:outline-none"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none"
                       >
                         <option value="all">All Medicines</option>
                         {allMedicineNames.map((m) => (
@@ -1140,7 +1140,7 @@ export default function MedicineStockPage() {
                           setStateFilter(e.target.value);
                           setPage(1);
                         }}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-teal-500 focus:outline-none"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none"
                       >
                         <option value="all">All States</option>
                         {allStates.map((st) => (
@@ -1155,7 +1155,7 @@ export default function MedicineStockPage() {
                         onClick={handleExportStockCsv}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        <Download className="h-3.5 w-3.5 text-teal-600" />
+                        <Download className="h-3.5 w-3.5 text-blue-600" />
                         Export CSV
                       </button>
                     </div>
@@ -1198,7 +1198,7 @@ export default function MedicineStockPage() {
                       {paginatedBranches.map((b) => (
                         <tr key={b.id} className="hover:bg-slate-50/80">
                           <td className="px-4 py-3">
-                            <div className="font-mono text-xs font-semibold text-teal-700">
+                            <div className="font-mono text-xs font-semibold text-blue-700">
                               {b.code}
                             </div>
                             <div className="font-semibold text-slate-900">
@@ -1352,7 +1352,7 @@ export default function MedicineStockPage() {
                               {mv.dateTime}
                             </td>
                             {session.role === "hq" && (
-                              <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-teal-700">
+                              <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-blue-700">
                                 {mv.branchCode}
                               </td>
                             )}

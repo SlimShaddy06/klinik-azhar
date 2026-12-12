@@ -161,10 +161,10 @@ export default function BranchLiveModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-3 sm:p-5 backdrop-blur-xs">
       <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-300 bg-[#e9eff5] shadow-2xl">
         {/* Top Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-teal-800/30 bg-gradient-to-r from-slate-900 via-teal-900 to-teal-800 px-5 py-4 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-800/30 bg-gradient-to-r from-slate-900 via-blue-900 to-blue-800 px-5 py-4 text-white">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-white/15 px-2.5 py-0.5 font-mono text-xs font-bold text-teal-100 ring-1 ring-white/20">
+              <span className="rounded-md bg-white/15 px-2.5 py-0.5 font-mono text-xs font-bold text-blue-100 ring-1 ring-white/20">
                 {branch.code}
               </span>
               <h3 className="text-base font-bold text-white sm:text-lg">
@@ -180,7 +180,7 @@ export default function BranchLiveModal({
                 {branch.isActive ? "Active" : "Inactive"}
               </span>
             </div>
-            <p className="mt-1 text-xs text-teal-100/85">
+            <p className="mt-1 text-xs text-blue-100/85">
               {branch.state} • {branch.zone} •{" "}
               {lang === "ms" ? "Kemaskini terakhir:" : "Last updated:"}{" "}
               {branch.lastUpdatedTime} ({branch.updatedBy})
@@ -189,7 +189,7 @@ export default function BranchLiveModal({
 
           <div className="flex items-center gap-2">
             <label className="flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20">
-              <Calendar className="h-3.5 w-3.5 text-teal-200" />
+              <Calendar className="h-3.5 w-3.5 text-blue-200" />
               <input
                 type="date"
                 value={selectedDate}
@@ -264,10 +264,10 @@ export default function BranchLiveModal({
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-3.5 shadow-xs">
+            <div className="rounded-xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-3.5 shadow-xs">
               <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 <span>{lang === "ms" ? "Kutipan (RM)" : "Revenue (RM)"}</span>
-                <Wallet className="h-3.5 w-3.5 text-teal-600" />
+                <Wallet className="h-3.5 w-3.5 text-blue-600" />
               </div>
               <div className="mt-1.5 text-xl font-bold text-slate-900">
                 RM{" "}
@@ -307,7 +307,7 @@ export default function BranchLiveModal({
               onClick={() => setActiveTab("patients")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 activeTab === "patients"
-                  ? "bg-teal-600 text-white shadow-xs"
+                  ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -321,7 +321,7 @@ export default function BranchLiveModal({
               onClick={() => setActiveTab("stock")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 activeTab === "stock"
-                  ? "bg-teal-600 text-white shadow-xs"
+                  ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -335,7 +335,7 @@ export default function BranchLiveModal({
               onClick={() => setActiveTab("logs")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 activeTab === "logs"
-                  ? "bg-teal-600 text-white shadow-xs"
+                  ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -376,7 +376,7 @@ export default function BranchLiveModal({
                       >
                         <div>
                           <div className="font-bold text-slate-900">
-                            <span className="mr-1.5 font-mono text-teal-700">
+                            <span className="mr-1.5 font-mono text-blue-700">
                               {q.queueNumber}
                             </span>
                             {q.patientName}
@@ -441,7 +441,7 @@ export default function BranchLiveModal({
                         >
                           <div className="flex items-center justify-between font-bold text-slate-900">
                             <span>{c.patientName}</span>
-                            <span className="font-mono text-teal-700">
+                            <span className="font-mono text-blue-700">
                               RM {c.feeRm.toFixed(2)}
                             </span>
                           </div>
@@ -474,7 +474,7 @@ export default function BranchLiveModal({
                           <span>
                             {pv.patientName} ({pv.staffId})
                           </span>
-                          <span className="font-mono text-teal-700">
+                          <span className="font-mono text-blue-700">
                             RM {pv.amountRm.toFixed(2)}
                           </span>
                         </div>
@@ -509,7 +509,7 @@ export default function BranchLiveModal({
                       value={medSearch}
                       onChange={(e) => setMedSearch(e.target.value)}
                       placeholder={lang === "ms" ? "Cari ubat..." : "Search..."}
-                      className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1 pr-2 pl-8 text-xs focus:border-teal-500 focus:bg-white focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1 pr-2 pl-8 text-xs focus:border-blue-500 focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>

@@ -400,7 +400,7 @@ export default function PatientRegistrationPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
         <div className="w-full max-w-md rounded-2xl border border-slate-300 bg-white p-6 text-center shadow-xl">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-teal-600 text-white">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
             <UserPlus className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-lg font-bold text-slate-900">
@@ -415,7 +415,7 @@ export default function PatientRegistrationPage() {
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             <LogIn className="h-4 w-4" />
             {lang === "ms" ? "Ke Halaman Log Masuk" : "Go to Sign In Page"}
@@ -505,9 +505,9 @@ export default function PatientRegistrationPage() {
             {/* Registration Form */}
             <form
               onSubmit={handleRegisterAndQueue}
-              className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-6 shadow-sm lg:col-span-7"
+              className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-6 shadow-sm lg:col-span-7"
             >
-              <div className="-mx-6 -mt-6 flex items-center justify-between rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/70 via-slate-50 to-white px-6 py-4">
+              <div className="-mx-6 -mt-6 flex items-center justify-between rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-blue-50/70 via-slate-50 to-white px-6 py-4">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
                     {lang === "ms"
@@ -520,7 +520,7 @@ export default function PatientRegistrationPage() {
                       : "Click a returning patient on the right to auto-fill."}
                   </p>
                 </div>
-                <span className="rounded-full bg-teal-50 px-3 py-1 font-mono text-xs font-bold text-teal-700">
+                <span className="rounded-full bg-blue-50 px-3 py-1 font-mono text-xs font-bold text-blue-700">
                   {loggedInBranch.code}
                 </span>
               </div>
@@ -543,7 +543,7 @@ export default function PatientRegistrationPage() {
                     value={icNumber}
                     onChange={(e) => handleIcInputChange(e.target.value)}
                     placeholder="920415-10-5431"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm focus:border-teal-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm focus:border-blue-500 focus:outline-none"
                   />
                   {icMatchStatus === "found" && (
                     <p className="mt-1 text-[11px] font-semibold text-emerald-700">
@@ -570,7 +570,7 @@ export default function PatientRegistrationPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="012-3456789"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -585,7 +585,7 @@ export default function PatientRegistrationPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Ahmad Faiz bin Roslan"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -599,7 +599,7 @@ export default function PatientRegistrationPage() {
                     onChange={(e) =>
                       setPatientType(e.target.value as "walk_in" | "panel")
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                   >
                     <option value="walk_in">Walk-in</option>
                     <option value="panel">Corporate Panel</option>
@@ -616,7 +616,7 @@ export default function PatientRegistrationPage() {
                       onChange={(e) =>
                         setPaymentMethod(e.target.value as "cash" | "online")
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                     >
                       <option value="cash">
                         {lang === "ms" ? "Tunai (Cash)" : "Cash"}
@@ -635,7 +635,7 @@ export default function PatientRegistrationPage() {
                       value={staffId}
                       onChange={(e) => setStaffId(e.target.value)}
                       placeholder="MBS-1042"
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                 )}
@@ -665,7 +665,7 @@ export default function PatientRegistrationPage() {
                           ? "Cari syarikat panel (contoh: Majlis Bandaraya, TNB, Petronas)..."
                           : "Search panel company (e.g. Majlis Bandaraya, TNB, Petronas)..."
                       }
-                      className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-8 pl-8 text-xs focus:border-teal-500 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-8 pl-8 text-xs focus:border-blue-500 focus:outline-none"
                     />
                     {panelSearch && (
                       <button
@@ -694,7 +694,7 @@ export default function PatientRegistrationPage() {
                             : filteredPanels[0]?.id ?? ""
                         }
                         onChange={(e) => setPanelId(e.target.value)}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-teal-500 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold focus:border-blue-500 focus:outline-none"
                       >
                         {filteredPanels.length === 0 ? (
                           <option value="">
@@ -730,13 +730,13 @@ export default function PatientRegistrationPage() {
                       ? "Demam 2 hari, batuk & selsema"
                       : "Fever for 2 days, cough & flu"
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-700"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
               >
                 <UserPlus className="h-4 w-4" />
                 {lang === "ms"
@@ -749,7 +749,7 @@ export default function PatientRegistrationPage() {
             <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-xs lg:col-span-5">
               <div className="flex items-center justify-between border-b border-slate-300 pb-3">
                 <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                  <Users className="h-4 w-4 text-teal-600" />
+                  <Users className="h-4 w-4 text-blue-600" />
                   {lang === "ms"
                     ? "Pesakit Sedia Ada (Isi Pantas)"
                     : "Returning Patients (Quick-Fill)"}
@@ -767,7 +767,7 @@ export default function PatientRegistrationPage() {
                       ? "Cari nama atau No. KP..."
                       : "Search name or IC number..."
                   }
-                  className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-sm focus:border-teal-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -777,7 +777,7 @@ export default function PatientRegistrationPage() {
                     key={p.id}
                     type="button"
                     onClick={() => handleSelectExistingPatient(p)}
-                    className="flex w-full items-center justify-between rounded-xl border border-slate-300 bg-slate-50 p-3 text-left text-xs transition hover:border-teal-500 hover:bg-teal-50/50"
+                    className="flex w-full items-center justify-between rounded-xl border border-slate-300 bg-slate-50 p-3 text-left text-xs transition hover:border-blue-500 hover:bg-blue-50/50"
                   >
                     <div>
                       <div className="font-bold text-slate-900">
@@ -787,7 +787,7 @@ export default function PatientRegistrationPage() {
                         {p.icNumber} • {p.phone}
                       </div>
                     </div>
-                    <span className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-teal-700">
+                    <span className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-blue-700">
                       {lang === "ms" ? "Pilih" : "Select"}
                     </span>
                   </button>
@@ -822,7 +822,7 @@ export default function PatientRegistrationPage() {
                   >
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-teal-700">
+                        <span className="font-mono text-xs font-bold text-blue-700">
                           {item.queueNumber}
                         </span>
                         <span className="text-sm font-bold text-slate-900">
@@ -887,7 +887,7 @@ export default function PatientRegistrationPage() {
                         <div className="text-lg font-bold text-slate-900">
                           RM {(item.feeRm ?? 0).toFixed(2)}
                         </div>
-                        <div className="text-[11px] font-semibold uppercase text-teal-700">
+                        <div className="text-[11px] font-semibold uppercase text-blue-700">
                           {item.patientType === "panel"
                             ? `Panel: ${item.panelName}`
                             : item.paymentMethod}
@@ -945,7 +945,7 @@ export default function PatientRegistrationPage() {
                 <tbody className="divide-y divide-slate-200">
                   {queue.map((q) => (
                     <tr key={q.id} className="hover:bg-slate-50/80">
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-teal-700">
+                      <td className="px-4 py-3 font-mono text-xs font-bold text-blue-700">
                         {q.queueNumber}
                       </td>
                       <td className="px-4 py-3">

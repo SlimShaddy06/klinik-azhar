@@ -379,7 +379,7 @@ export default function BranchesDirectoryPage() {
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700"
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
           >
             <LogIn className="h-4 w-4" />
             {lang === "ms" ? "Ke Halaman Utama" : "Go to Home / Sign In"}
@@ -394,14 +394,14 @@ export default function BranchesDirectoryPage() {
       <div>
         <div className="flex items-center justify-between border-b border-slate-300 px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs">
               <Stethoscope className="h-5 w-5" />
             </div>
             <div>
               <div className="text-sm font-bold tracking-tight text-slate-900">
                 Klinik Azhar
               </div>
-              <div className="text-[11px] font-medium text-teal-700">
+              <div className="text-[11px] font-medium text-blue-700">
                 {t.hqAdminPortal}
               </div>
             </div>
@@ -428,13 +428,13 @@ export default function BranchesDirectoryPage() {
           </Link>
           <Link
             href="/branches"
-            className="flex w-full items-center justify-between rounded-xl bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-800 ring-1 ring-teal-600/15"
+            className="flex w-full items-center justify-between rounded-xl bg-blue-50 px-3 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-blue-600/15"
           >
             <span className="flex items-center gap-2.5">
-              <Building2 className="h-4 w-4 text-teal-600" />
+              <Building2 className="h-4 w-4 text-blue-600" />
               {t.navDirectory}
             </span>
-            <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-800">
+            <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800">
               {branches.length}
             </span>
           </Link>
@@ -538,7 +538,7 @@ export default function BranchesDirectoryPage() {
               <button
                 type="button"
                 onClick={() => setAddModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-teal-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:bg-blue-700"
               >
                 <Plus className="h-3.5 w-3.5" />
                 {lang === "ms" ? "Tambah Cawangan Baru" : "Add New Branch"}
@@ -575,12 +575,12 @@ export default function BranchesDirectoryPage() {
 
           {/* 4 Branch Network KPIs */}
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-5 shadow-xs">
+            <div className="rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white p-5 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   {lang === "ms" ? "Jumlah Cawangan" : "Total Branches"}
                 </span>
-                <Building2 className="h-4 w-4 text-teal-600" />
+                <Building2 className="h-4 w-4 text-blue-600" />
               </div>
               <div className="mt-2 text-3xl font-bold text-slate-900">
                 {branches.length}
@@ -644,8 +644,8 @@ export default function BranchesDirectoryPage() {
           </section>
 
           {/* Directory Table */}
-          <section className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white shadow-sm">
-            <div className="rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white p-5">
+          <section className="rounded-2xl border border-slate-300 border-t-4 border-t-blue-600 bg-white shadow-sm">
+            <div className="rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-blue-50/75 via-slate-50 to-white p-5">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
@@ -664,7 +664,7 @@ export default function BranchesDirectoryPage() {
                         setPage(1);
                       }}
                       placeholder={t.searchPlaceholder}
-                      className="w-56 rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-sm focus:border-teal-500 focus:outline-none"
+                      className="w-56 rounded-lg border border-slate-300 bg-white py-1.5 pr-3 pl-9 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
@@ -674,7 +674,7 @@ export default function BranchesDirectoryPage() {
                       setStateFilter(e.target.value);
                       setPage(1);
                     }}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-teal-500 focus:outline-none"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none"
                   >
                     <option value="all">{t.allStates}</option>
                     {allStates.map((st) => (
@@ -687,7 +687,7 @@ export default function BranchesDirectoryPage() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-teal-500 focus:outline-none"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 focus:border-blue-500 focus:outline-none"
                   >
                     <option value="highest_revenue">Highest Collection</option>
                     <option value="most_patients">Most Patients</option>
@@ -700,7 +700,7 @@ export default function BranchesDirectoryPage() {
                     onClick={handleExportCsv}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
-                    <Download className="h-3.5 w-3.5 text-teal-600" />
+                    <Download className="h-3.5 w-3.5 text-blue-600" />
                     {t.exportCsv}
                   </button>
                 </div>
@@ -753,7 +753,7 @@ export default function BranchesDirectoryPage() {
                     <tr key={b.id} className="hover:bg-slate-50/80">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-semibold text-teal-700">
+                          <span className="font-mono text-xs font-semibold text-blue-700">
                             {b.code}
                           </span>
                           {!b.isActive && (
@@ -799,7 +799,7 @@ export default function BranchesDirectoryPage() {
                           <button
                             type="button"
                             onClick={() => setLiveInspectBranch(b)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+                            className="inline-flex items-center gap-1 rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800 hover:bg-blue-100"
                           >
                             <Eye className="h-3 w-3" />
                             {lang === "ms" ? "Live Data" : "Live Data"}
@@ -882,7 +882,7 @@ export default function BranchesDirectoryPage() {
                   required
                   value={newCode}
                   onChange={(e) => setNewCode(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -894,7 +894,7 @@ export default function BranchesDirectoryPage() {
                   required
                   value={newPhone}
                   onChange={(e) => setNewPhone(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -907,7 +907,7 @@ export default function BranchesDirectoryPage() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Example: Klinik Azhar Cyberjaya #501"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -920,7 +920,7 @@ export default function BranchesDirectoryPage() {
                   value={newCity}
                   onChange={(e) => setNewCity(e.target.value)}
                   placeholder="Cyberjaya"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -932,7 +932,7 @@ export default function BranchesDirectoryPage() {
                   required
                   value={newState}
                   onChange={(e) => setNewState(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -944,7 +944,7 @@ export default function BranchesDirectoryPage() {
                   onChange={(e) =>
                     setNewZone(e.target.value as ClinicBranch["zone"])
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 >
                   <option value="Central">Central</option>
                   <option value="Northern">Northern</option>
@@ -963,7 +963,7 @@ export default function BranchesDirectoryPage() {
                   required
                   value={newStaffCount}
                   onChange={(e) => setNewStaffCount(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -974,7 +974,7 @@ export default function BranchesDirectoryPage() {
                   type="text"
                   value={newDoctorsText}
                   onChange={(e) => setNewDoctorsText(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -989,7 +989,7 @@ export default function BranchesDirectoryPage() {
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
               >
                 Save New Branch
               </button>
@@ -1007,7 +1007,7 @@ export default function BranchesDirectoryPage() {
           >
             <div className="flex items-start justify-between border-b border-slate-300 p-5">
               <div>
-                <span className="font-mono text-xs font-bold text-teal-700">
+                <span className="font-mono text-xs font-bold text-blue-700">
                   {selectedBranch.code}
                 </span>
                 <h3 className="mt-1 text-lg font-bold text-slate-900">
@@ -1037,7 +1037,7 @@ export default function BranchesDirectoryPage() {
                 </div>
                 <div className="rounded-xl border border-slate-300 p-3">
                   <div className="text-[11px] text-slate-500">Collection</div>
-                  <div className="mt-1 text-lg font-bold text-teal-700">
+                  <div className="mt-1 text-lg font-bold text-blue-700">
                     RM {selectedBranch.revenueTodayRm.toLocaleString("en-US")}
                   </div>
                 </div>
@@ -1062,7 +1062,7 @@ export default function BranchesDirectoryPage() {
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -1074,7 +1074,7 @@ export default function BranchesDirectoryPage() {
                       type="text"
                       value={editPhone}
                       onChange={(e) => setEditPhone(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1088,7 +1088,7 @@ export default function BranchesDirectoryPage() {
                       onChange={(e) =>
                         setEditStaffCount(Number(e.target.value))
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1100,7 +1100,7 @@ export default function BranchesDirectoryPage() {
                     rows={2}
                     value={editDoctorsText}
                     onChange={(e) => setEditDoctorsText(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
                   />
                 </div>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
@@ -1108,7 +1108,7 @@ export default function BranchesDirectoryPage() {
                     type="checkbox"
                     checked={editActive}
                     onChange={(e) => setEditActive(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-teal-600"
+                    className="h-4 w-4 rounded border-slate-300 text-blue-600"
                   />
                   Branch Active &amp; Operating
                 </label>
@@ -1125,7 +1125,7 @@ export default function BranchesDirectoryPage() {
               </button>
               <button
                 type="submit"
-                className="flex-1 rounded-xl bg-teal-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-teal-700"
+                className="flex-1 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-700"
               >
                 Save Branch Changes
               </button>
