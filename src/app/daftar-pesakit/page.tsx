@@ -434,9 +434,9 @@ export default function PatientRegistrationPage() {
             {/* Registration Form */}
             <form
               onSubmit={handleRegisterAndQueue}
-              className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-6 shadow-xs lg:col-span-7"
+              className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-6 shadow-sm lg:col-span-7"
             >
-              <div className="flex items-center justify-between border-b border-slate-300 pb-3">
+              <div className="-mx-6 -mt-6 flex items-center justify-between rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/70 via-slate-50 to-white px-6 py-4">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
                     {lang === "ms"

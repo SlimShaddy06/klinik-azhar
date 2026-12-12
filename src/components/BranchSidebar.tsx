@@ -94,16 +94,16 @@ export default function BranchSidebar({
   return (
     <div className="flex h-full flex-col justify-between bg-white">
       <div>
-        <div className="flex items-center justify-between border-b border-slate-300 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-teal-800/30 bg-gradient-to-r from-teal-700 to-emerald-700 px-5 py-4 text-white">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-xs">
               <Stethoscope className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-bold tracking-tight text-slate-900">
+              <div className="text-sm font-bold tracking-tight text-white">
                 Klinik Azhar
               </div>
-              <div className="text-[11px] font-medium text-teal-700">
+              <div className="text-[11px] font-medium text-teal-100">
                 {branchCode}
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function BranchSidebar({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
+              className="rounded-lg p-1 text-teal-100 hover:bg-white/15 lg:hidden"
             >
               <X className="h-5 w-5" />
             </button>

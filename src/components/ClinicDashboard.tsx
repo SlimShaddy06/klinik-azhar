@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Activity,
   Building2,
   CheckCircle2,
   ChevronLeft,
@@ -695,16 +696,16 @@ export default function ClinicDashboard() {
     return (
       <div className="flex h-full flex-col justify-between bg-white">
         <div>
-          <div className="flex items-center justify-between border-b border-slate-300 px-5 py-4">
+          <div className="flex items-center justify-between border-b border-teal-800/30 bg-gradient-to-r from-teal-700 to-emerald-700 px-5 py-4 text-white">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-xs">
                 <Stethoscope className="h-5 w-5" />
               </div>
               <div>
-                <div className="text-sm font-bold tracking-tight text-slate-900">
+                <div className="text-sm font-bold tracking-tight text-white">
                   Klinik Azhar
                 </div>
-                <div className="text-[11px] font-medium text-teal-700">
+                <div className="text-[11px] font-medium text-teal-100">
                   {session.role === "hq"
                     ? t.hqAdminPortal
                     : `${lang === "ms" ? "Cawangan" : "Branch"} ${loggedInBranch?.code ?? ""}`}
@@ -714,7 +715,7 @@ export default function ClinicDashboard() {
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
-              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 lg:hidden"
+              className="rounded-lg p-1 text-teal-100 hover:bg-white/15 lg:hidden"
             >
               <X className="h-5 w-5" />
             </button>
@@ -850,8 +851,73 @@ export default function ClinicDashboard() {
 
   if (!session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-        <div className="w-full max-w-md rounded-2xl border border-slate-300 bg-white p-6 shadow-xl">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 p-4 sm:p-6">
+        <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-white shadow-2xl lg:grid-cols-12">
+          {/* Left Showcase Panel */}
+          <div className="hidden flex-col justify-between bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 p-8 text-white lg:col-span-5 lg:flex">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-teal-100 ring-1 ring-white/20">
+                <Activity className="h-3.5 w-3.5" />
+                500-Branch Clinic Network
+              </div>
+              <h2 className="mt-5 text-2xl font-bold tracking-tight text-white">
+                {t.appTitle}
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-teal-100/90">
+                {lang === "ms"
+                  ? "Platform operasi bersepadu untuk 500 cawangan Klinik Azhar — dari pendaftaran kaunter, rawatan doktor, stok ubat, hingga tuntutan panel dan pemantauan HQ."
+                  : "Unified clinical operations platform for 500 Klinik Azhar branches — connecting counter registration, doctor consultation, medicine stock, panel claims, and HQ monitoring."}
+              </p>
+
+              <div className="mt-7 space-y-3 text-xs">
+                <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
+                  <div className="font-bold text-white">
+                    {lang === "ms"
+                      ? "1. Staf Kaunter → Doktor → Farmasi"
+                      : "1. Counter Staff → Doctor → Pharmacy"}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-teal-100/80">
+                    {lang === "ms"
+                      ? "Semak IC pesakit, giliran rawatan, preskripsi, MC & kutipan bayaran secara terus."
+                      : "IC lookup, live queue, doctor notes, MC issuance & payment collection."}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
+                  <div className="font-bold text-white">
+                    {lang === "ms"
+                      ? "2. Stok Ubat & Tuntutan Panel Automatik"
+                      : "2. Live Medicine Stock & Panel Claims"}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-teal-100/80">
+                    {lang === "ms"
+                      ? "Stok ditolak automatik selepas rawatan & bil panel dijana terus."
+                      : "Auto-deducted stock per consultation & instant monthly panel email claims."}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
+                  <div className="font-bold text-white">
+                    {lang === "ms"
+                      ? "3. HQ Command Center (500 Cawangan)"
+                      : "3. HQ Command Center (500 Branches)"}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-teal-100/80">
+                    {lang === "ms"
+                      ? "Pantau jumlah pesakit, kutipan tunai/online & audit log seluruh rangkaian."
+                      : "Monitor attendance, cash/online revenue & live audit logs across all branches."}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-white/15 pt-4 text-[11px] text-teal-100/80">
+              {lang === "ms"
+                ? "Mod Demo Aktif • Pilih peranan di sebelah untuk mula"
+                : "Demo Mode Active • Select a role on the right to start"}
+            </div>
+          </div>
+
+          {/* Right Login Card */}
+          <div className="p-6 sm:p-8 lg:col-span-7">
           <div className="flex items-start justify-between gap-2 border-b border-slate-300 pb-4">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
@@ -1065,6 +1131,7 @@ export default function ClinicDashboard() {
               </button>
             </form>
           )}
+          </div>
         </div>
       </div>
     );
