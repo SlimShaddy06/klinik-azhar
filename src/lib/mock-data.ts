@@ -120,16 +120,101 @@ const MALAYSIA_STATES: StateConfig[] = [
 ];
 
 const SAMPLE_DOCTORS = [
-  "Dr. Azharul Nizam",
-  "Dr. Nur Syafiqah",
-  "Dr. Amirul Hakim",
-  "Dr. Chong Mei Ling",
-  "Dr. S. Karthik",
-  "Dr. Farah Nabila",
-  "Dr. Hafizuddin Omar",
-  "Dr. Aisyah Rahman",
-  "Dr. Lim Wei Jian",
-  "Dr. Priya Nair",
+  "Dr. Mohd Ridha Bin Abdullah",
+  "Dr. Rosyafatin Binti Hassan",
+  "Dr. Muhammad Firdaus Bin Mohd Rasidi",
+  "Dr. Wan Mohamad Alimin Bin Wan Ariffin",
+  "Dr. Zahida Binti Ahmad",
+  "Dr. Adnan Bin Omar",
+  "Dr. Mohd Zamani Bin Md Nor",
+  "Dr. Muhammad Arif Fahmi Bin Abu Bakar",
+  "Dr. Mohd Aqyounie Bin Mohamad Aziz",
+  "Dr. Tahir Bin Ahmad",
+  "Dr. Nabilah Binti Hassan",
+  "Dr. Sha'ari Bin Mohd Noor",
+  "Dr. Yusri Bin Zakaria",
+  "Dr. Muhammad Faiz Bin Hassan Basri",
+  "Dr. Mohd Adeeb Aiman Bin Rosli",
+  "Dr. Mohamad Zahidan Bin Md Nor",
+  "Dr. Nur Shahzlina Binti Jamaluddin",
+  "Dr. Syed Ameer Raif Bin Syed Hussin",
+  "Dr. Anis Farah Syafiqah Binti Ab Razak",
+  "Dr. Aina Bt Zahari",
+  "Dr. Abdul Rahim Bin Abdul Razak",
+  "Dr. Meor Aris Bin Hj. Mohamed Khan",
+  "Dr. Mohamad Shahrizal Bin Mohamad Rozali",
+  "Dr. Sofia Zaihan Bt Ismadi",
+  "Dr. Siti Rafidah Binti Khalid",
+  "Dr. Kamal Syakier Bin Mohamed",
+  "Dr. Ahmad Afiq Bin Kamaruddin",
+  "Dr. Muhammad Akbar Bin Abdullah",
+  "Dr. Fathi Bin Abdullah",
+  "Dr. Nor Iziani Sazlia Binti Mohamed",
+];
+
+interface RealPdarBranch {
+  name: string;
+  city: string;
+  state: string;
+  zone: ClinicBranch["zone"];
+  doctor?: string;
+}
+
+const REAL_PDAR_BRANCHES: RealPdarBranch[] = [
+  { name: "Poliklinik Dr. Azhar Kuala Perlis", city: "Kuala Perlis", state: "Perlis", zone: "Northern", doctor: "Dr. Mohd Ridha Bin Abdullah" },
+  { name: "Poliklinik Dr. Azhar Taman Pasu", city: "Jitra", state: "Kedah", zone: "Northern", doctor: "Dr. Rosyafatin Binti Hassan" },
+  { name: "Poliklinik Dr. Azhar Alor Mengkudu", city: "Alor Setar", state: "Kedah", zone: "Northern", doctor: "Dr. Muhammad Firdaus Bin Mohd Rasidi" },
+  { name: "Poliklinik Dr. Azhar Guar Chempedak", city: "Guar Chempedak", state: "Kedah", zone: "Northern", doctor: "Dr. Wan Mohamad Alimin Bin Wan Ariffin" },
+  { name: "Poliklinik Dr. Azhar Bandar Puteri Jaya", city: "Sungai Petani", state: "Kedah", zone: "Northern", doctor: "Dr. Zahida Binti Ahmad" },
+  { name: "Poliklinik Dr. Azhar Taman Cindai", city: "Sungai Petani", state: "Kedah", zone: "Northern", doctor: "Dr. Adnan Bin Omar" },
+  { name: "Poliklinik Dr. Azhar Taman Kelisa", city: "Sungai Petani", state: "Kedah", zone: "Northern", doctor: "Dr. Mohd Zamani Bin Md Nor" },
+  { name: "Poliklinik Dr. Azhar Taman Keladi", city: "Sungai Petani", state: "Kedah", zone: "Northern", doctor: "Dr. Muhammad Arif Fahmi Bin Abu Bakar" },
+  { name: "Poliklinik Dr. Azhar Pekan Baru", city: "Sungai Petani", state: "Kedah", zone: "Northern", doctor: "Dr. Mohd Aqyounie Bin Mohamad Aziz" },
+  { name: "Poliklinik Dr. Azhar Kelang Lama", city: "Kulim", state: "Kedah", zone: "Northern", doctor: "Dr. Tahir Bin Ahmad" },
+  { name: "Poliklinik Dr. Azhar Cemara Sg. Layar", city: "Sungai Petani", state: "Kedah", zone: "Northern", doctor: "Dr. Nabilah Binti Hassan" },
+  { name: "Poliklinik Dr. Azhar Serdang", city: "Serdang", state: "Kedah", zone: "Northern", doctor: "Dr. Sha'ari Bin Mohd Noor" },
+  { name: "Poliklinik Dr. Azhar Bandar Tasek Mutiara", city: "Simpang Ampat", state: "Pulau Pinang", zone: "Northern", doctor: "Dr. Yusri Bin Zakaria" },
+  { name: "Poliklinik Dr. Azhar Taman Sena Jaya", city: "Kepala Batas", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Tasek Gelugor", city: "Tasek Gelugor", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Nibong Tebal", city: "Nibong Tebal", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Bertam", city: "Kepala Batas", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Permatang Pauh", city: "Permatang Pauh", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Bagan Ajam", city: "Butterworth", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Balik Pulau", city: "Balik Pulau", state: "Pulau Pinang", zone: "Northern" },
+  { name: "Poliklinik Dr. Azhar Ampang Ipoh", city: "Ipoh", state: "Perak", zone: "Northern", doctor: "Dr. Muhammad Faiz Bin Hassan Basri" },
+  { name: "Poliklinik Dr. Azhar Tapah", city: "Tapah", state: "Perak", zone: "Northern", doctor: "Dr. Mohd Adeeb Aiman Bin Rosli" },
+  { name: "Poliklinik Dr. Azhar Sungai Siput", city: "Sungai Siput", state: "Perak", zone: "Northern", doctor: "Dr. Mohamad Zahidan Bin Md Nor" },
+  { name: "Poliklinik Dr. Azhar Kampar", city: "Kampar", state: "Perak", zone: "Northern", doctor: "Dr. Nur Shahzlina Binti Jamaluddin" },
+  { name: "Poliklinik Dr. Azhar Changkat Jering", city: "Taiping", state: "Perak", zone: "Northern", doctor: "Dr. Syed Ameer Raif Bin Syed Hussin" },
+  { name: "Poliklinik Dr. Azhar Sungkai", city: "Sungkai", state: "Perak", zone: "Northern", doctor: "Dr. Anis Farah Syafiqah Binti Ab Razak" },
+  { name: "Poliklinik Dr. Azhar Batu Gajah", city: "Batu Gajah", state: "Perak", zone: "Northern", doctor: "Dr. Aina Bt Zahari" },
+  { name: "Poliklinik Dr. Azhar Slim River", city: "Slim River", state: "Perak", zone: "Northern", doctor: "Dr. Abdul Rahim Bin Abdul Razak" },
+  { name: "Poliklinik Dr. Azhar Parit Buntar", city: "Parit Buntar", state: "Perak", zone: "Northern", doctor: "Dr. Meor Aris Bin Hj. Mohamed Khan" },
+  { name: "Poliklinik Dr. Azhar Manjung 1", city: "Seri Manjung", state: "Perak", zone: "Northern", doctor: "Dr. Khairunnisa Binti Mohd Aman" },
+  { name: "Poliklinik Dr. Azhar Manjung 2", city: "Seri Manjung", state: "Perak", zone: "Northern", doctor: "Dr. Farah Shahida Binti Badrul Hisham" },
+  { name: "Poliklinik Dr. Azhar Manjung 3", city: "Seri Manjung", state: "Perak", zone: "Northern", doctor: "Dr. Ellizza Binti Kamarudin" },
+  { name: "Poliklinik Dr. Azhar Bidor", city: "Bidor", state: "Perak", zone: "Northern", doctor: "Dr. Fakrul Hakimi Bin Osman" },
+  { name: "Poliklinik Dr. Azhar Meru Ipoh", city: "Ipoh", state: "Perak", zone: "Northern", doctor: "Dr. Muhamad Asrul Hadi Bin Abdul Rahman" },
+  { name: "Poliklinik Dr. Azhar Seri Rampai", city: "Setapak", state: "WP Kuala Lumpur", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Pantai Dalam", city: "Pantai Dalam", state: "WP Kuala Lumpur", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Kuala Selangor", city: "Kuala Selangor", state: "Selangor", zone: "Central", doctor: "Dr. Mohamad Shahrizal Bin Mohamad Rozali" },
+  { name: "Poliklinik Dr. Azhar Sungai Besar", city: "Sungai Besar", state: "Selangor", zone: "Central", doctor: "Dr. Sofia Zaihan Bt Ismadi" },
+  { name: "Poliklinik Dr. Azhar Subang", city: "Shah Alam", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Cyberjaya", city: "Cyberjaya", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Puchong", city: "Puchong", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Kota Damansara", city: "Petaling Jaya", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Puncak Alam", city: "Puncak Alam", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Saujana Utama", city: "Sungai Buloh", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Meru Klang", city: "Klang", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Gombak", city: "Gombak", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar TTDI Grove Kajang", city: "Kajang", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Bandar Mahkota Cheras", city: "Cheras", state: "Selangor", zone: "Central" },
+  { name: "Poliklinik Dr. Azhar Sendayan", city: "Seremban", state: "Negeri Sembilan", zone: "Southern", doctor: "Dr. Siti Rafidah Binti Khalid" },
+  { name: "Poliklinik Dr. Azhar Seremban 2", city: "Seremban", state: "Negeri Sembilan", zone: "Southern", doctor: "Dr. Kamal Syakier Bin Mohamed" },
+  { name: "Poliklinik Dr. Azhar Mantin", city: "Mantin", state: "Negeri Sembilan", zone: "Southern", doctor: "Dr. Ahmad Afiq Bin Kamaruddin" },
+  { name: "Poliklinik Dr. Azhar Semabok", city: "Semabok", state: "Melaka", zone: "Southern", doctor: "Dr. Muhammad Akbar Bin Abdullah" },
+  { name: "Poliklinik Dr. Azhar Pasir Tumboh", city: "Kota Bharu", state: "Kelantan", zone: "East Coast", doctor: "Dr. Fathi Bin Abdullah" },
+  { name: "Poliklinik Dr. Azhar Gong Badak", city: "Kuala Terengganu", state: "Terengganu", zone: "East Coast", doctor: "Dr. Nor Iziani Sazlia Binti Mohamed" },
 ];
 
 const SAMPLE_UPDATERS = [
@@ -184,12 +269,21 @@ export function generateInitialBranches(): ClinicBranch[] {
   const branches: ClinicBranch[] = [];
 
   for (let i = 1; i <= 500; i++) {
+    const realBranch = REAL_PDAR_BRANCHES[i - 1];
     const stateCfg = MALAYSIA_STATES[(i - 1) % MALAYSIA_STATES.length];
-    const city = stateCfg.cities[i % stateCfg.cities.length];
+    const city = realBranch
+      ? realBranch.city
+      : stateCfg.cities[i % stateCfg.cities.length];
+    const branchState = realBranch ? realBranch.state : stateCfg.state;
+    const branchZone = realBranch ? realBranch.zone : stateCfg.zone;
+    const branchName = realBranch
+      ? realBranch.name
+      : `Poliklinik Dr. Azhar ${city} #${i}`;
     const code = `AZH-${String(i).padStart(3, "0")}`;
 
-    const isActive = i % 62 !== 0;
-    const hasSubmittedToday = isActive && i % 19 !== 0;
+    const isActive = i <= REAL_PDAR_BRANCHES.length ? true : i % 62 !== 0;
+    const hasSubmittedToday =
+      i <= REAL_PDAR_BRANCHES.length ? true : isActive && i % 19 !== 0;
 
     const patientsToday = !isActive
       ? 0
@@ -207,8 +301,14 @@ export function generateInitialBranches(): ClinicBranch[] {
 
     const doctorCount = !isActive ? 0 : i % 5 === 0 ? 3 : i % 9 === 0 ? 1 : 2;
     const doctorsOnDuty: string[] = [];
-    for (let d = 0; d < doctorCount; d++) {
-      doctorsOnDuty.push(SAMPLE_DOCTORS[(i + d * 3) % SAMPLE_DOCTORS.length]);
+    if (realBranch?.doctor && isActive) {
+      doctorsOnDuty.push(realBranch.doctor);
+    }
+    for (let d = doctorsOnDuty.length; d < doctorCount; d++) {
+      const candidate = SAMPLE_DOCTORS[(i + d * 3) % SAMPLE_DOCTORS.length];
+      if (!doctorsOnDuty.includes(candidate)) {
+        doctorsOnDuty.push(candidate);
+      }
     }
 
     const medicineItems = buildMedicineItems(i);
@@ -224,9 +324,9 @@ export function generateInitialBranches(): ClinicBranch[] {
     branches.push({
       id: `branch-${i}`,
       code,
-      name: `Klinik Azhar ${city} #${i}`,
-      state: stateCfg.state,
-      zone: stateCfg.zone,
+      name: branchName,
+      state: branchState,
+      zone: branchZone,
       city,
       phone: `03-${String(4100000 + i * 173).slice(0, 7)}`,
       isActive,
