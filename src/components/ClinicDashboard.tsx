@@ -858,15 +858,15 @@ export default function ClinicDashboard() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-teal-100 ring-1 ring-white/20">
                 <Activity className="h-3.5 w-3.5" />
-                500-Branch Clinic Network
+                Poliklinik Dr. Azhar Network
               </div>
               <h2 className="mt-5 text-2xl font-bold tracking-tight text-white">
                 {t.appTitle}
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-teal-100/90">
                 {lang === "ms"
-                  ? "Platform operasi bersepadu untuk 500 cawangan Klinik Azhar — dari pendaftaran kaunter, rawatan doktor, stok ubat, hingga tuntutan panel dan pemantauan HQ."
-                  : "Unified clinical operations platform for 500 Klinik Azhar branches — connecting counter registration, doctor consultation, medicine stock, panel claims, and HQ monitoring."}
+                  ? "Platform operasi bersepadu untuk rangkaian Poliklinik Dr. Azhar — dari pendaftaran kaunter, rawatan doktor, stok ubat, hingga tuntutan panel dan pemantauan HQ."
+                  : "Unified clinical operations platform for Poliklinik Dr. Azhar network — connecting counter registration, doctor consultation, medicine stock, panel claims, and HQ monitoring."}
               </p>
 
               <div className="mt-7 space-y-3 text-xs">
@@ -897,8 +897,8 @@ export default function ClinicDashboard() {
                 <div className="rounded-xl bg-white/10 p-3 ring-1 ring-white/15">
                   <div className="font-bold text-white">
                     {lang === "ms"
-                      ? "3. HQ Command Center (500 Cawangan)"
-                      : "3. HQ Command Center (500 Branches)"}
+                      ? "3. HQ Command Center (Semua Cawangan)"
+                      : "3. HQ Command Center (All Branches)"}
                   </div>
                   <div className="mt-0.5 text-[11px] text-teal-100/80">
                     {lang === "ms"
@@ -921,7 +921,7 @@ export default function ClinicDashboard() {
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold text-teal-100 ring-1 ring-white/20">
                 <Activity className="h-3 w-3" />
-                500-Branch Network
+                Poliklinik Dr. Azhar Network
               </div>
               <LanguageSwitcher lang={lang} onChange={handleLanguageChange} />
             </div>
@@ -930,8 +930,8 @@ export default function ClinicDashboard() {
             </h2>
             <p className="mt-1 text-[11px] leading-relaxed text-teal-100/90">
               {lang === "ms"
-                ? "Sistem operasi bersepadu 500 cawangan: Staf Kaunter, Doktor, Stok Ubat, Panel & HQ."
-                : "Unified 500-branch clinic platform: Counter, Doctor, Stock, Panel & HQ."}
+                ? "Sistem operasi bersepadu Poliklinik Dr. Azhar: Staf Kaunter, Doktor, Stok Ubat, Panel & HQ."
+                : "Unified Poliklinik Dr. Azhar platform: Counter, Doctor, Stock, Panel & HQ."}
             </p>
           </div>
 
@@ -1684,8 +1684,8 @@ export default function ClinicDashboard() {
                         <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-300 ring-1 ring-emerald-400/30">
                           <span className="h-2 w-2 rounded-full bg-emerald-400" />
                           {lang === "ms"
-                            ? "OPERASI RANGKAIAN LANGSUNG • 500 KLINIK"
-                            : "LIVE NETWORK OPERATIONS • 500 CLINICS"}
+                            ? `OPERASI RANGKAIAN LANGSUNG • ${summary.totalBranches} KLINIK`
+                            : `LIVE NETWORK OPERATIONS • ${summary.totalBranches} CLINICS`}
                         </div>
                         <h2 className="mt-2.5 text-xl font-bold tracking-tight">
                           {lang === "ms"

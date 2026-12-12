@@ -21,7 +21,7 @@ export type AuthSession =
 export type AppLang = "en" | "ms";
 
 const SESSION_KEY = "klinik_azhar_session_v2";
-const BRANCHES_KEY = "klinik_azhar_branches_v3";
+const BRANCHES_KEY = "klinik_azhar_branches_v4";
 const LOGS_KEY = "klinik_azhar_logs_v2";
 const LANG_KEY = "klinik_azhar_lang_v1";
 const PANELS_KEY = "klinik_azhar_panels_v1";
