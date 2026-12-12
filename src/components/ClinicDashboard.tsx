@@ -46,6 +46,7 @@ import {
   type AppLang,
   type AuthSession,
 } from "@/lib/clinic-store";
+import BranchLiveModal from "@/components/BranchLiveModal";
 import BranchSidebar from "@/components/BranchSidebar";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { STOCK_STATUS_LABEL, UI_TEXT } from "@/lib/i18n";
@@ -141,6 +142,10 @@ export default function ClinicDashboard() {
 
   // Branch Detail Drawer (HQ View)
   const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
+  const [branchInspectorSearch, setBranchInspectorSearch] = useState("");
+  const [inspectedBranch, setInspectedBranch] = useState<ClinicBranch | null>(
+    null
+  );
 
   // Branch Daily Update Form (when logged in as Branch Staff)
   const [formPatients, setFormPatients] = useState(0);
@@ -1727,6 +1732,81 @@ export default function ClinicDashboard() {
                     </div>
                   </section>
 
+                  {/* Quick Open Any Branch Live Data */}
+                  <section className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-4 shadow-sm sm:p-5">
+                    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          {lang === "ms"
+                            ? "Buka Data Langsung Cawangan (500 Klinik)"
+                            : "Inspect Branch Live Data (500 Clinics)"}
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          {lang === "ms"
+                            ? "Cari kod atau nama cawangan dan klik untuk semak pesakit menunggu, dah setel, ikut tarikh & stok ubat."
+                            : "Search branch code or name and click to inspect waiting patients, settled count, date filter & medicine stock."}
+                        </p>
+                      </div>
+                      <div className="relative w-full lg:w-80">
+                        <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          value={branchInspectorSearch}
+                          onChange={(e) =>
+                            setBranchInspectorSearch(e.target.value)
+                          }
+                          placeholder={
+                            lang === "ms"
+                              ? "Cari cawangan (cth: AZH-001, Bangi, Penang)..."
+                              : "Search branch (e.g. AZH-001, Bangi, Penang)..."
+                          }
+                          className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 pr-8 pl-9 text-xs text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+                        />
+                        {branchInspectorSearch && (
+                          <button
+                            type="button"
+                            onClick={() => setBranchInspectorSearch("")}
+                            className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {branches
+                        .filter((b) => {
+                          const q = branchInspectorSearch.trim().toLowerCase();
+                          if (!q) return true;
+                          return (
+                            b.code.toLowerCase().includes(q) ||
+                            b.name.toLowerCase().includes(q) ||
+                            b.state.toLowerCase().includes(q)
+                          );
+                        })
+                        .slice(0, 8)
+                        .map((b) => (
+                          <button
+                            key={b.id}
+                            type="button"
+                            onClick={() => setInspectedBranch(b)}
+                            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-left text-xs transition hover:border-teal-500 hover:bg-teal-50"
+                          >
+                            <span className="font-mono font-bold text-teal-700">
+                              {b.code}
+                            </span>
+                            <span className="font-semibold text-slate-900">
+                              {b.name.replace("Klinik Azhar ", "")}
+                            </span>
+                            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 ring-1 ring-slate-200">
+                              {b.patientsToday} {lang === "ms" ? "pesakit" : "pts"}
+                            </span>
+                          </button>
+                        ))}
+                    </div>
+                  </section>
+
                   {/* 4 Hospital-Grade HQ KPI Cards */}
                   <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <div className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-5 shadow-xs">
@@ -2555,6 +2635,11 @@ export default function ClinicDashboard() {
           </div>
         </div>
       )}
+      <BranchLiveModal
+        branch={inspectedBranch}
+        lang={lang}
+        onClose={() => setInspectedBranch(null)}
+      />
     </div>
   );
 }

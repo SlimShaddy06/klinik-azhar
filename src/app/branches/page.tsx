@@ -11,6 +11,7 @@ import {
   Database,
   Download,
   Edit3,
+  Eye,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -22,6 +23,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import BranchLiveModal from "@/components/BranchLiveModal";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {
   readStoredBranches,
@@ -85,6 +87,8 @@ export default function BranchesDirectoryPage() {
 
   // Selected Branch Detail / Edit Drawer
   const [selectedBranchId, setSelectedBranchId] = useState<string | null>(null);
+  const [liveInspectBranch, setLiveInspectBranch] =
+    useState<ClinicBranch | null>(null);
   const [editName, setEditName] = useState("");
   const [editPhone, setEditPhone] = useState("");
   const [editStaffCount, setEditStaffCount] = useState(0);
@@ -791,14 +795,24 @@ export default function BranchesDirectoryPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => openBranchDrawer(b)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                        >
-                          <Edit3 className="h-3 w-3" />
-                          {lang === "ms" ? "Urus / Edit" : "Manage / Edit"}
-                        </button>
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setLiveInspectBranch(b)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+                          >
+                            <Eye className="h-3 w-3" />
+                            {lang === "ms" ? "Live Data" : "Live Data"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openBranchDrawer(b)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                          >
+                            <Edit3 className="h-3 w-3" />
+                            {lang === "ms" ? "Urus / Edit" : "Manage / Edit"}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -1119,6 +1133,11 @@ export default function BranchesDirectoryPage() {
           </form>
         </div>
       )}
+      <BranchLiveModal
+        branch={liveInspectBranch}
+        lang={lang}
+        onClose={() => setLiveInspectBranch(null)}
+      />
     </div>
   );
 }
