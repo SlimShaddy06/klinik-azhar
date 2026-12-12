@@ -10,6 +10,7 @@ import {
   LogIn,
   LogOut,
   Menu,
+  Pencil,
   Pill,
   Plus,
   Search,
@@ -101,6 +102,10 @@ export default function DoctorConsultationPage() {
     "history" | "stock" | "treatments" | null
   >(null);
   const [stockSearch, setStockSearch] = useState("");
+  const [editingConsultId, setEditingConsultId] = useState<string | null>(null);
+  const [lastSavedConsultId, setLastSavedConsultId] = useState<string | null>(
+    null
+  );
 
   useEffect(() => {
     let active = true;
@@ -208,6 +213,10 @@ export default function DoctorConsultationPage() {
     );
     const charge = Math.max(0, Number(feeRm));
 
+    const existingConsult = editingConsultId
+      ? consultations.find((c) => c.id === editingConsultId) ?? null
+      : null;
+
     // 1. Update patients today, collection & doctor on duty (stock is deducted on Counter Check-out)
     const updatedBranches = branches.map((b) => {
       if (b.id !== activeBranch.id) return b;
@@ -221,13 +230,32 @@ export default function DoctorConsultationPage() {
       const addOnline =
         patientType === "walk_in" && paymentMethod === "online" ? charge : 0;
 
+      const oldCash =
+        existingConsult &&
+        existingConsult.patientType === "walk_in" &&
+        existingConsult.paymentMethod === "cash"
+          ? existingConsult.feeRm
+          : 0;
+      const oldOnline =
+        existingConsult &&
+        existingConsult.patientType === "walk_in" &&
+        existingConsult.paymentMethod === "online"
+          ? existingConsult.feeRm
+          : 0;
+
+      const nextCash = Math.max(0, b.cashCollectionRm - oldCash + addCash);
+      const nextOnline = Math.max(
+        0,
+        b.onlineCollectionRm - oldOnline + addOnline
+      );
+
       return {
         ...b,
         isActive: true,
-        patientsToday: b.patientsToday + 1,
-        cashCollectionRm: b.cashCollectionRm + addCash,
-        onlineCollectionRm: b.onlineCollectionRm + addOnline,
-        revenueTodayRm: b.revenueTodayRm + addCash + addOnline,
+        patientsToday: existingConsult ? b.patientsToday : b.patientsToday + 1,
+        cashCollectionRm: nextCash,
+        onlineCollectionRm: nextOnline,
+        revenueTodayRm: nextCash + nextOnline,
         doctorsOnDuty: doctorsUpdated,
         updatedBy: activeDoctorName,
         updatedByRole: "Doctor",
@@ -248,7 +276,7 @@ export default function DoctorConsultationPage() {
             .join(", ")
         : "Consultation only";
 
-    if (patientType === "panel" && selectedPanel) {
+    if (!existingConsult && patientType === "panel" && selectedPanel) {
       const existingPanelVisits = readStoredPanelVisits(activeBranch.id);
       const newPanelVisit: PanelVisitRecord = {
         id: `pv-doc-${Date.now()}`,
@@ -272,9 +300,10 @@ export default function DoctorConsultationPage() {
       ]);
     }
 
-    // 3. Save Consultation Record
-    const newConsult: ConsultationRecord = {
-      id: `cons-${Date.now()}`,
+    // 3. Save or Update Consultation Record
+    const savedConsultId = existingConsult ? existingConsult.id : `cons-${Date.now()}`;
+    const savedConsult: ConsultationRecord = {
+      id: savedConsultId,
       branchId: activeBranch.id,
       branchCode: activeBranch.code,
       doctorName: activeDoctorName,
@@ -288,9 +317,11 @@ export default function DoctorConsultationPage() {
       mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
       feeRm: charge,
       paymentMethod: patientType === "panel" ? "panel" : paymentMethod,
-      timestamp: nowTime,
+      timestamp: existingConsult ? existingConsult.timestamp : nowTime,
     };
-    const nextConsults = [newConsult, ...consultations];
+    const nextConsults = existingConsult
+      ? consultations.map((c) => (c.id === existingConsult.id ? savedConsult : c))
+      : [savedConsult, ...consultations];
     setConsultations(nextConsults);
     writeStoredConsultationsForBranch(activeBranch.id, nextConsults);
 
@@ -303,18 +334,32 @@ export default function DoctorConsultationPage() {
       branchName: activeBranch.name,
       updatedBy: activeDoctorName,
       roleLabel: "Doctor",
-      summary: `Treated ${patientName.trim()} (${diagnosis.trim()}) • Meds: ${medSummaryText} • RM ${charge.toFixed(2)} (${patientType === "panel" ? `Panel: ${selectedPanel?.companyName}` : paymentMethod})`,
+      summary: `${existingConsult ? "Edited treatment" : "Treated"} ${patientName.trim()} (${diagnosis.trim()}) • Meds: ${medSummaryText} • RM ${charge.toFixed(2)} (${patientType === "panel" ? `Panel: ${selectedPanel?.companyName}` : paymentMethod})`,
       timestamp: nowTime,
     };
     writeStoredLogs([logEntry, ...existingLogs]);
 
-    // 5. Move patient to "ready_dispense" for Counter / Pharmacy Staff
+    // 5. Update matching queue item or add to "ready_dispense" for Counter / Pharmacy Staff
     const updatedQueue: PatientQueueItem[] = activeQueueId
       ? patientQueue.map((q) =>
           q.id === activeQueueId
             ? {
                 ...q,
-                status: "ready_dispense" as const,
+                status:
+                  q.status === "completed"
+                    ? ("completed" as const)
+                    : ("ready_dispense" as const),
+                patientName: patientName.trim(),
+                patientType,
+                panelId: patientType === "panel" ? selectedPanel?.id : undefined,
+                panelName:
+                  patientType === "panel"
+                    ? selectedPanel?.companyName
+                    : undefined,
+                staffId:
+                  patientType === "panel" ? staffId.trim() || "-" : undefined,
+                paymentMethod:
+                  patientType === "panel" ? "panel" : paymentMethod,
                 doctorName: activeDoctorName,
                 diagnosis: diagnosis.trim(),
                 doctorNotes: doctorNotes.trim() || "-",
@@ -323,42 +368,47 @@ export default function DoctorConsultationPage() {
                 mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
                 otherDocument,
                 feeRm: charge,
-                treatedAt: nowTime,
+                treatedAt: q.treatedAt ?? nowTime,
               }
             : q
         )
-      : [
-          ...patientQueue,
-          {
-            id: `pq-${Date.now()}`,
-            queueNumber: `Q-${String(patientQueue.length + 1).padStart(3, "0")}`,
-            branchId: activeBranch.id,
-            patientName: patientName.trim(),
-            patientType,
-            panelId: patientType === "panel" ? selectedPanel?.id : undefined,
-            panelName:
-              patientType === "panel" ? selectedPanel?.companyName : undefined,
-            staffId: patientType === "panel" ? staffId.trim() || "-" : undefined,
-            paymentMethod: patientType === "panel" ? "panel" : paymentMethod,
-            complaint: diagnosis.trim(),
-            registeredBy: activeDoctorName,
-            registeredAt: nowTime,
-            status: "ready_dispense" as const,
-            doctorName: activeDoctorName,
-            diagnosis: diagnosis.trim(),
-            doctorNotes: doctorNotes.trim() || "-",
-            prescribedMedicines: [...prescribedList],
-            mcGiven,
-            mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
-            otherDocument,
-            feeRm: charge,
-            treatedAt: nowTime,
-          },
-        ];
+      : existingConsult
+        ? patientQueue
+        : [
+            ...patientQueue,
+            {
+              id: `pq-${Date.now()}`,
+              queueNumber: `Q-${String(patientQueue.length + 1).padStart(3, "0")}`,
+              branchId: activeBranch.id,
+              patientName: patientName.trim(),
+              patientType,
+              panelId: patientType === "panel" ? selectedPanel?.id : undefined,
+              panelName:
+                patientType === "panel" ? selectedPanel?.companyName : undefined,
+              staffId:
+                patientType === "panel" ? staffId.trim() || "-" : undefined,
+              paymentMethod: patientType === "panel" ? "panel" : paymentMethod,
+              complaint: diagnosis.trim(),
+              registeredBy: activeDoctorName,
+              registeredAt: nowTime,
+              status: "ready_dispense" as const,
+              doctorName: activeDoctorName,
+              diagnosis: diagnosis.trim(),
+              doctorNotes: doctorNotes.trim() || "-",
+              prescribedMedicines: [...prescribedList],
+              mcGiven,
+              mcDays: mcGiven ? Math.max(1, Number(mcDays)) : 0,
+              otherDocument,
+              feeRm: charge,
+              treatedAt: nowTime,
+            },
+          ];
 
     setPatientQueue(updatedQueue);
     writeStoredPatientQueueForBranch(activeBranch.id, updatedQueue);
     setActiveQueueId(null);
+    setEditingConsultId(null);
+    setLastSavedConsultId(savedConsultId);
     setIsFormOpen(false);
     setPatientName("");
     setStaffId("");
@@ -370,14 +420,51 @@ export default function DoctorConsultationPage() {
     setMcDays(1);
     setFeeRm(65);
     setSuccessMsg(
-      lang === "ms"
-        ? `Rawatan ${newConsult.patientName} selesai! Catatan, ubat & MC telah dihantar ke Kaunter Staf untuk serahan ubat & bayaran.`
-        : `Consultation for ${newConsult.patientName} completed! Notes, medicines & MC sent to Counter Staff for dispensing & payment.`
+      existingConsult
+        ? lang === "ms"
+          ? `Perubahan rawatan ${savedConsult.patientName} berjaya dikemaskini ke Cawangan & HQ!`
+          : `Updated treatment for ${savedConsult.patientName} synced to Branch & HQ!`
+        : lang === "ms"
+          ? `Rawatan ${savedConsult.patientName} selesai! Catatan, ubat & MC telah dihantar ke Kaunter Staf untuk serahan ubat & bayaran.`
+          : `Consultation for ${savedConsult.patientName} completed! Notes, medicines & MC sent to Counter Staff for dispensing & payment.`
     );
+  };
+
+  const handleEditConsultation = (c: ConsultationRecord) => {
+    setSuccessMsg("");
+    setEditingConsultId(c.id);
+
+    const matchingQueue = patientQueue.find(
+      (q) =>
+        q.patientName.trim().toLowerCase() ===
+          c.patientName.trim().toLowerCase() &&
+        (q.treatedAt === c.timestamp || q.status === "ready_dispense")
+    );
+    setActiveQueueId(matchingQueue?.id ?? null);
+    setPatientName(c.patientName);
+    setPatientType(c.patientType);
+    if (c.panelName) {
+      const matchedPanel = panels.find((p) => p.companyName === c.panelName);
+      if (matchedPanel) setSelectedPanelId(matchedPanel.id);
+    }
+    setStaffId(matchingQueue?.staffId ?? "");
+    if (c.paymentMethod === "cash" || c.paymentMethod === "online") {
+      setPaymentMethod(c.paymentMethod);
+    }
+    setDiagnosis(c.diagnosis);
+    setDoctorNotes(c.doctorNotes ?? "");
+    setOtherDocument(matchingQueue?.otherDocument ?? "None");
+    setPrescribedList(c.prescribedMedicines.map((m) => ({ ...m })));
+    setMcGiven(c.mcGiven);
+    setMcDays(c.mcDays || 1);
+    setFeeRm(c.feeRm);
+    setActiveInfoModal(null);
+    setIsFormOpen(true);
   };
 
   const handleSelectQueuePatient = (q: PatientQueueItem) => {
     setSuccessMsg("");
+    setEditingConsultId(null);
     setActiveQueueId(q.id);
     setPatientName(q.patientName);
     setPatientType(q.patientType);
@@ -398,6 +485,7 @@ export default function DoctorConsultationPage() {
 
   const handleOpenManualForm = () => {
     setSuccessMsg("");
+    setEditingConsultId(null);
     setActiveQueueId(null);
     setPatientName("");
     setPatientType("walk_in");
@@ -620,9 +708,27 @@ export default function DoctorConsultationPage() {
 
         <main className="w-full flex-1 space-y-5 p-4 sm:p-6">
           {successMsg && (
-            <div className="flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs font-medium text-emerald-800">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-              {successMsg}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs font-medium text-emerald-800">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>{successMsg}</span>
+              </div>
+              {lastSavedConsultId && (() => {
+                const lastConsult = consultations.find(
+                  (c) => c.id === lastSavedConsultId
+                );
+                if (!lastConsult) return null;
+                return (
+                  <button
+                    type="button"
+                    onClick={() => handleEditConsultation(lastConsult)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-400 bg-white px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    <Pencil className="h-3 w-3" />
+                    {lang === "ms" ? "Ubah Semula" : "Edit Again"}
+                  </button>
+                );
+              })()}
             </div>
           )}
 
@@ -766,13 +872,20 @@ export default function DoctorConsultationPage() {
                     {lang === "ms" ? "Senarai Pesakit" : "Patient List"}
                   </button>
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">
-                      {patientName.trim()
-                        ? patientName
-                        : lang === "ms"
-                          ? "Borang Rawatan & Preskripsi"
-                          : "Treatment & Prescription Form"}
-                    </h2>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-base font-bold text-slate-900">
+                        {patientName.trim()
+                          ? patientName
+                          : lang === "ms"
+                            ? "Borang Rawatan & Preskripsi"
+                            : "Treatment & Prescription Form"}
+                      </h2>
+                      {editingConsultId && (
+                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 ring-1 ring-amber-300">
+                          {lang === "ms" ? "Mod Kemaskini" : "Edit Mode"}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-xs text-slate-500">
                       {lang === "ms"
                         ? `Doktor: ${activeDoctorName} (${activeBranch.code})`
@@ -1077,9 +1190,13 @@ export default function DoctorConsultationPage() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-teal-700"
               >
                 <UserCheck className="h-4 w-4" />
-                {lang === "ms"
-                  ? "Selesai Rawatan & Hantar ke Cawangan + HQ"
-                  : "Complete Treatment & Sync to Branch + HQ"}
+                {editingConsultId
+                  ? lang === "ms"
+                    ? "Simpan Perubahan Rawatan & Kemaskini Cawangan + HQ"
+                    : "Save Treatment Changes & Sync to Branch + HQ"
+                  : lang === "ms"
+                    ? "Selesai Rawatan & Hantar ke Cawangan + HQ"
+                    : "Complete Treatment & Sync to Branch + HQ"}
               </button>
             </form>
           )}
@@ -1286,10 +1403,20 @@ export default function DoctorConsultationPage() {
                             {c.doctorNotes}
                           </div>
                         )}
-                        <div className="mt-1 text-[11px] text-slate-500">
-                          {c.prescribedMedicines
-                            .map((m) => `${m.name} (${m.quantity})`)
-                            .join(", ") || "Consultation only"}
+                        <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                          <span>
+                            {c.prescribedMedicines
+                              .map((m) => `${m.name} (${m.quantity})`)
+                              .join(", ") || "Consultation only"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleEditConsultation(c)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800 hover:bg-teal-100"
+                          >
+                            <Pencil className="h-3 w-3" />
+                            {lang === "ms" ? "Ubah" : "Edit"}
+                          </button>
                         </div>
                       </div>
                     ))
