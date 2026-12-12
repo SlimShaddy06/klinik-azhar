@@ -551,9 +551,9 @@ export default function MedicineStockPage() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <form
                 onSubmit={handleSaveBranchStock}
-                className="space-y-4 rounded-2xl border border-slate-300 bg-white p-6 shadow-xs lg:col-span-8"
+                className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-6 shadow-sm lg:col-span-8"
               >
-                <div className="flex items-center justify-between border-b border-slate-300 pb-3">
+                <div className="-mx-6 -mt-6 flex items-center justify-between rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white px-6 py-4">
                   <div>
                     <h2 className="text-base font-bold text-slate-900">
                       Update Remaining Medicine Stock
@@ -757,7 +757,7 @@ export default function MedicineStockPage() {
             <>
               {/* 4 HQ Medicine Stock KPI Cards */}
               <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-slate-300 border-t-4 border-t-rose-500 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                       Critical Stock
@@ -772,7 +772,7 @@ export default function MedicineStockPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-slate-300 border-t-4 border-t-amber-500 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                       Low Stock
@@ -787,7 +787,7 @@ export default function MedicineStockPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-slate-300 border-t-4 border-t-emerald-500 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                       Sufficient Stock
@@ -804,7 +804,7 @@ export default function MedicineStockPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-300 bg-white p-5 shadow-xs">
+                <div className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                       Tracked Medicines
@@ -821,8 +821,8 @@ export default function MedicineStockPage() {
               </section>
 
               {/* 500-Branch Medicine Stock Table */}
-              <section className="rounded-2xl border border-slate-300 bg-white shadow-xs">
-                <div className="border-b border-slate-300 p-5">
+              <section className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white shadow-sm">
+                <div className="rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h2 className="text-base font-bold text-slate-900">

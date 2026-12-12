@@ -640,8 +640,8 @@ export default function BranchesDirectoryPage() {
           </section>
 
           {/* Directory Table */}
-          <section className="rounded-2xl border border-slate-300 bg-white shadow-xs">
-            <div className="border-b border-slate-300 p-5">
+          <section className="rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white shadow-sm">
+            <div className="rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white p-5">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
