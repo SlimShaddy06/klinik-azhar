@@ -29,6 +29,7 @@ import {
   readStoredPanelVisits,
   readStoredPatientQueue,
   readStoredSession,
+  readStoredStockMovements,
   writeStoredBranches,
   writeStoredConsultationsForBranch,
   writeStoredLang,
@@ -36,8 +37,10 @@ import {
   writeStoredPanelVisitsForBranch,
   writeStoredPatientQueueForBranch,
   writeStoredSession,
+  writeStoredStockMovements,
   type AppLang,
   type AuthSession,
+  type StockMovementRecord,
 } from "@/lib/clinic-store";
 import { STOCK_STATUS_LABEL, UI_TEXT } from "@/lib/i18n";
 import {
@@ -326,6 +329,39 @@ export default function DoctorConsultationPage() {
       timestamp: nowTime,
     };
     writeStoredLogs([logEntry, ...existingLogs]);
+
+    if (prescribedList.length > 0) {
+      const updatedBranchObj = updatedBranches.find(
+        (b) => b.id === activeBranch.id
+      );
+      const nowDateTime = now.toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const existingMovements = readStoredStockMovements();
+      const newMovements: StockMovementRecord[] = prescribedList.map((m, i) => {
+        const remainingItem = updatedBranchObj?.medicineItems.find(
+          (item) => item.name === m.name
+        );
+        return {
+          id: `sm-doc-${now.getTime()}-${i}`,
+          branchId: activeBranch.id,
+          branchCode: activeBranch.code,
+          medicineName: m.name,
+          actionType: "taken",
+          quantityChanged: m.quantity,
+          remainingBalance: remainingItem?.quantity ?? 0,
+          unit: m.unit,
+          actorName: activeDoctorName,
+          note: `Patient: ${patientName.trim()} (${diagnosis.trim()})`,
+          dateTime: nowDateTime,
+        };
+      });
+      writeStoredStockMovements([...newMovements, ...existingMovements]);
+    }
 
     // 5. Move patient to "ready_dispense" for Counter / Pharmacy Staff
     const updatedQueue: PatientQueueItem[] = activeQueueId

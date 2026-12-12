@@ -485,3 +485,43 @@ export function writeStoredPatients(patients: RegisteredPatient[]): void {
     // Ignore storage quota errors
   }
 }
+
+export interface StockMovementRecord {
+  id: string;
+  branchId: string;
+  branchCode: string;
+  medicineName: string;
+  actionType: "taken" | "updated" | "added";
+  quantityChanged: number;
+  remainingBalance: number;
+  unit: string;
+  actorName: string;
+  note: string;
+  dateTime: string;
+}
+
+const STOCK_MOVEMENTS_KEY = "klinik_azhar_stock_movements_v1";
+
+export function readStoredStockMovements(): StockMovementRecord[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STOCK_MOVEMENTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as StockMovementRecord[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writeStoredStockMovements(records: StockMovementRecord[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      STOCK_MOVEMENTS_KEY,
+      JSON.stringify(records.slice(0, 200))
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}

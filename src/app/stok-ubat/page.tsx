@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Clock,
   Database,
   Download,
   LayoutDashboard,
@@ -27,12 +28,15 @@ import {
   readStoredLang,
   readStoredLogs,
   readStoredSession,
+  readStoredStockMovements,
   writeStoredBranches,
   writeStoredLang,
   writeStoredLogs,
   writeStoredSession,
+  writeStoredStockMovements,
   type AppLang,
   type AuthSession,
+  type StockMovementRecord,
 } from "@/lib/clinic-store";
 import BranchSidebar from "@/components/BranchSidebar";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -89,6 +93,13 @@ export default function MedicineStockPage() {
   const [newMedQty, setNewMedQty] = useState(50);
   const [newMedUnit, setNewMedUnit] = useState("boxes");
   const [saveMsg, setSaveMsg] = useState("");
+  const [stockMovements, setStockMovements] = useState<StockMovementRecord[]>(
+    []
+  );
+  const [takeMedName, setTakeMedName] = useState("");
+  const [takeQty, setTakeQty] = useState(1);
+  const [takeBy, setTakeBy] = useState("");
+  const [takeNote, setTakeNote] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -97,9 +108,11 @@ export default function MedicineStockPage() {
       const storedSession = readStoredSession();
       const storedLang = readStoredLang();
       const storedBranches = readStoredBranches();
+      const storedMovements = readStoredStockMovements();
       setLang(storedLang);
       setSession(storedSession);
       setBranches(storedBranches);
+      setStockMovements(storedMovements);
 
       if (storedSession?.role === "branch") {
         const found = storedBranches.find(
@@ -107,7 +120,9 @@ export default function MedicineStockPage() {
         );
         if (found) {
           setBranchMedicines(found.medicineItems.map((m) => ({ ...m })));
+          setTakeMedName(found.medicineItems[0]?.name ?? "");
         }
+        setTakeBy(storedSession.userName);
       }
       setIsHydrated(true);
     });
@@ -233,7 +248,11 @@ export default function MedicineStockPage() {
     if (!loggedInBranch || !session || session.role !== "branch") return;
 
     const overallStatus = deriveOverallStockStatus(branchMedicines);
-    const nowTime = new Date().toLocaleTimeString("en-US", {
+    const now = new Date();
+    const nowDateTime = now.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
       hour: "2-digit",
       minute: "2-digit",
     });
@@ -246,7 +265,7 @@ export default function MedicineStockPage() {
         medicineStockStatus: overallStatus,
         updatedBy: session.userName,
         updatedByRole: session.userRole,
-        lastUpdatedTime: nowTime,
+        lastUpdatedTime: nowDateTime,
         hasSubmittedToday: true,
       };
     });
@@ -254,25 +273,175 @@ export default function MedicineStockPage() {
     setBranches(updatedBranches);
     writeStoredBranches(updatedBranches);
 
+    // Record stock movement entries for any changed or newly added items
+    const changedMovements: StockMovementRecord[] = [];
+    branchMedicines.forEach((med, idx) => {
+      const prevMed = loggedInBranch.medicineItems.find(
+        (m) => m.name === med.name
+      );
+      if (!prevMed) {
+        changedMovements.push({
+          id: `sm-add-${now.getTime()}-${idx}`,
+          branchId: loggedInBranch.id,
+          branchCode: loggedInBranch.code,
+          medicineName: med.name,
+          actionType: "added",
+          quantityChanged: med.quantity,
+          remainingBalance: med.quantity,
+          unit: med.unit,
+          actorName: session.userName,
+          note: "New medicine added",
+          dateTime: nowDateTime,
+        });
+      } else if (prevMed.quantity !== med.quantity) {
+        const diff = med.quantity - prevMed.quantity;
+        changedMovements.push({
+          id: `sm-upd-${now.getTime()}-${idx}`,
+          branchId: loggedInBranch.id,
+          branchCode: loggedInBranch.code,
+          medicineName: med.name,
+          actionType: diff < 0 ? "taken" : "updated",
+          quantityChanged: Math.abs(diff),
+          remainingBalance: med.quantity,
+          unit: med.unit,
+          actorName: session.userName,
+          note:
+            diff < 0
+              ? `Balance reduced (${prevMed.quantity} → ${med.quantity})`
+              : `Stock updated (${prevMed.quantity} → ${med.quantity})`,
+          dateTime: nowDateTime,
+        });
+      }
+    });
+
+    if (changedMovements.length === 0) {
+      changedMovements.push({
+        id: `sm-chk-${now.getTime()}`,
+        branchId: loggedInBranch.id,
+        branchCode: loggedInBranch.code,
+        medicineName:
+          lang === "ms" ? "Semua Item Stok" : "All Stock Items",
+        actionType: "updated",
+        quantityChanged: 0,
+        remainingBalance: branchMedicines.reduce((a, b) => a + b.quantity, 0),
+        unit: "total",
+        actorName: session.userName,
+        note: `Stock verified (${overallStatus})`,
+        dateTime: nowDateTime,
+      });
+    }
+
+    const nextMovements = [...changedMovements, ...stockMovements];
+    setStockMovements(nextMovements);
+    writeStoredStockMovements(nextMovements);
+
     const stockSummaryText = branchMedicines
       .map((m) => `${m.name}: ${m.quantity} ${m.unit} left`)
       .join(", ");
 
     const existingLogs = readStoredLogs(updatedBranches);
     const newLog: UpdateLogEntry = {
-      id: `log-stock-${Date.now()}`,
+      id: `log-stock-${now.getTime()}`,
       branchId: loggedInBranch.id,
       branchCode: loggedInBranch.code,
       branchName: loggedInBranch.name,
       updatedBy: session.userName,
       roleLabel: session.userRole,
       summary: `Updated remaining stock (${overallStatus}): ${stockSummaryText}`,
-      timestamp: nowTime,
+      timestamp: nowDateTime,
     };
     writeStoredLogs([newLog, ...existingLogs]);
 
     setSaveMsg(
-      `Medicine stock for ${loggedInBranch.code} updated by ${session.userName} at ${nowTime}.`
+      lang === "ms"
+        ? `Stok ubat ${loggedInBranch.code} dikemaskini oleh ${session.userName} pada ${nowDateTime}.`
+        : `Medicine stock for ${loggedInBranch.code} updated by ${session.userName} on ${nowDateTime}.`
+    );
+  };
+
+  const handleRecordStockTaken = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!loggedInBranch || !session || session.role !== "branch" || !takeMedName)
+      return;
+
+    const qtyTaken = Math.max(1, Number(takeQty));
+    const now = new Date();
+    const nowDateTime = now.toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    const nextMeds = branchMedicines.map((m) => {
+      if (m.name !== takeMedName) return m;
+      const remaining = Math.max(0, m.quantity - qtyTaken);
+      const status: StockStatus =
+        remaining <= 10 ? "Critical" : remaining <= 25 ? "Low" : "Sufficient";
+      return { ...m, quantity: remaining, status };
+    });
+
+    const targetMed = nextMeds.find((m) => m.name === takeMedName);
+    if (!targetMed) return;
+
+    setBranchMedicines(nextMeds);
+    const overallStatus = deriveOverallStockStatus(nextMeds);
+    const actor = takeBy.trim() || session.userName;
+
+    const updatedBranches = branches.map((b) => {
+      if (b.id !== loggedInBranch.id) return b;
+      return {
+        ...b,
+        medicineItems: nextMeds.map((m) => ({ ...m })),
+        medicineStockStatus: overallStatus,
+        updatedBy: actor,
+        updatedByRole: session.userRole,
+        lastUpdatedTime: nowDateTime,
+        hasSubmittedToday: true,
+      };
+    });
+    setBranches(updatedBranches);
+    writeStoredBranches(updatedBranches);
+
+    const newMovement: StockMovementRecord = {
+      id: `sm-take-${now.getTime()}`,
+      branchId: loggedInBranch.id,
+      branchCode: loggedInBranch.code,
+      medicineName: targetMed.name,
+      actionType: "taken",
+      quantityChanged: qtyTaken,
+      remainingBalance: targetMed.quantity,
+      unit: targetMed.unit,
+      actorName: actor,
+      note: takeNote.trim() || "Dispensed / Taken at counter",
+      dateTime: nowDateTime,
+    };
+    const nextMovements = [newMovement, ...stockMovements];
+    setStockMovements(nextMovements);
+    writeStoredStockMovements(nextMovements);
+
+    const existingLogs = readStoredLogs(updatedBranches);
+    writeStoredLogs([
+      {
+        id: `log-take-${now.getTime()}`,
+        branchId: loggedInBranch.id,
+        branchCode: loggedInBranch.code,
+        branchName: loggedInBranch.name,
+        updatedBy: actor,
+        roleLabel: session.userRole,
+        summary: `Taken ${qtyTaken} ${targetMed.unit} of ${targetMed.name} (Left: ${targetMed.quantity} ${targetMed.unit}) • ${takeNote.trim() || "Counter"}`,
+        timestamp: nowDateTime,
+      },
+      ...existingLogs,
+    ]);
+
+    setTakeQty(1);
+    setTakeNote("");
+    setSaveMsg(
+      lang === "ms"
+        ? `Rekod diambil disimpan: ${qtyTaken} ${targetMed.unit} ${targetMed.name} oleh ${actor} (${nowDateTime}). Baki: ${targetMed.quantity} ${targetMed.unit}.`
+        : `Stock taken recorded: ${qtyTaken} ${targetMed.unit} of ${targetMed.name} by ${actor} (${nowDateTime}). Left: ${targetMed.quantity} ${targetMed.unit}.`
     );
   };
 
@@ -553,19 +722,32 @@ export default function MedicineStockPage() {
                 onSubmit={handleSaveBranchStock}
                 className="space-y-4 rounded-2xl border border-slate-300 border-t-4 border-t-teal-600 bg-white p-6 shadow-sm lg:col-span-8"
               >
-                <div className="-mx-6 -mt-6 flex items-center justify-between rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white px-6 py-4">
+                <div className="-mx-6 -mt-6 flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-teal-50/75 via-slate-50 to-white px-6 py-4">
                   <div>
                     <h2 className="text-base font-bold text-slate-900">
-                      Update Remaining Medicine Stock
+                      {lang === "ms"
+                        ? "Kemas Kini Baki Stok Ubat"
+                        : "Update Remaining Medicine Stock"}
                     </h2>
                     <p className="text-xs text-slate-500">
-                      Enter the remaining stock balance at your branch or use
-                      the quick +/- buttons.
+                      {lang === "ms"
+                        ? "Masukkan baki stok ubat semasa atau guna butang +/- pantas."
+                        : "Enter the remaining stock balance at your branch or use the quick +/- buttons."}
                     </p>
                   </div>
-                  <span className="rounded-full bg-teal-50 px-3 py-1 font-mono text-xs font-bold text-teal-700">
-                    {loggedInBranch.code}
-                  </span>
+                  <div className="text-right">
+                    <span className="rounded-full bg-teal-50 px-3 py-1 font-mono text-xs font-bold text-teal-700 ring-1 ring-teal-200">
+                      {loggedInBranch.code}
+                    </span>
+                    <div className="mt-1 flex items-center justify-end gap-1 text-[11px] font-medium text-slate-500">
+                      <Clock className="h-3 w-3 text-teal-600" />
+                      <span>
+                        {lang === "ms" ? "Kemaskini:" : "Updated:"}{" "}
+                        {loggedInBranch.lastUpdatedTime} (
+                        {loggedInBranch.updatedBy})
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 {saveMsg && (
@@ -697,61 +879,151 @@ export default function MedicineStockPage() {
                 </div>
               </form>
 
-              <form
-                onSubmit={handleAddMedicineItem}
-                className="h-fit space-y-4 rounded-2xl border border-slate-300 bg-white p-5 shadow-xs lg:col-span-4"
-              >
-                <h3 className="text-sm font-bold text-slate-900">
-                  Add New Medicine Item
-                </h3>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Medicine Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={newMedName}
-                    onChange={(e) => setNewMedName(e.target.value)}
-                    placeholder="Example: Loratadine 10mg"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-4 lg:col-span-4">
+                <form
+                  onSubmit={handleRecordStockTaken}
+                  className="space-y-3 rounded-2xl border border-slate-300 border-t-4 border-t-amber-500 bg-white p-5 shadow-sm"
+                >
+                  <h3 className="text-sm font-bold text-slate-900">
+                    {lang === "ms"
+                      ? "Rekod Ubat Diambil"
+                      : "Record Medicine Taken"}
+                  </h3>
+                  <p className="text-[11px] text-slate-500">
+                    {lang === "ms"
+                      ? "Tolak stok serta-merta & rekod tarikh, kuantiti dan nama pengambil."
+                      : "Deduct stock immediately & log date, quantity, and staff name."}
+                  </p>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Quantity
+                      {lang === "ms" ? "Pilih Ubat" : "Select Medicine"}
                     </label>
-                    <input
-                      type="number"
-                      min={0}
-                      required
-                      value={newMedQty}
-                      onChange={(e) => setNewMedQty(Number(e.target.value))}
-                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-                    />
+                    <select
+                      value={takeMedName}
+                      onChange={(e) => setTakeMedName(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold focus:border-teal-500 focus:outline-none"
+                    >
+                      {branchMedicines.map((m) => (
+                        <option key={m.name} value={m.name}>
+                          {m.name} ({lang === "ms" ? "Baki" : "Left"}:{" "}
+                          {m.quantity} {m.unit})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        {lang === "ms" ? "Kuantiti Diambil" : "Qty Taken"}
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        required
+                        value={takeQty}
+                        onChange={(e) => setTakeQty(Number(e.target.value))}
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:border-teal-500 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        {lang === "ms" ? "Diambil Oleh" : "Taken By"}
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={takeBy}
+                        onChange={(e) => setTakeBy(e.target.value)}
+                        placeholder={session.userName}
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-teal-500 focus:outline-none"
+                      />
+                    </div>
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700">
-                      Unit
+                      {lang === "ms" ? "Tujuan / Catatan" : "Reason / Note"}
+                    </label>
+                    <input
+                      type="text"
+                      value={takeNote}
+                      onChange={(e) => setTakeNote(e.target.value)}
+                      placeholder={
+                        lang === "ms"
+                          ? "Contoh: Pesakit kaunter / Bilik Doktor 1"
+                          : "Example: Counter dispensing / Consultation Room 1"
+                      }
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:border-teal-500 focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-4 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                  >
+                    <Pill className="h-4 w-4" />
+                    {lang === "ms"
+                      ? "Rekod Pengambilan Ubat"
+                      : "Record Stock Taken"}
+                  </button>
+                </form>
+
+                <form
+                  onSubmit={handleAddMedicineItem}
+                  className="h-fit space-y-4 rounded-2xl border border-slate-300 bg-white p-5 shadow-sm"
+                >
+                  <h3 className="text-sm font-bold text-slate-900">
+                    {lang === "ms"
+                      ? "Tambah Item Ubat Baru"
+                      : "Add New Medicine Item"}
+                  </h3>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      {lang === "ms" ? "Nama Ubat" : "Medicine Name"}
                     </label>
                     <input
                       type="text"
                       required
-                      value={newMedUnit}
-                      onChange={(e) => setNewMedUnit(e.target.value)}
+                      value={newMedName}
+                      onChange={(e) => setNewMedName(e.target.value)}
+                      placeholder="Example: Loratadine 10mg"
                       className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
                     />
                   </div>
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
-                >
-                  <Plus className="h-4 w-4" />
-                  Add to List
-                </button>
-              </form>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        {lang === "ms" ? "Kuantiti" : "Quantity"}
+                      </label>
+                      <input
+                        type="number"
+                        min={0}
+                        required
+                        value={newMedQty}
+                        onChange={(e) => setNewMedQty(Number(e.target.value))}
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        {lang === "ms" ? "Unit" : "Unit"}
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={newMedUnit}
+                        onChange={(e) => setNewMedUnit(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                  >
+                    <Plus className="h-4 w-4" />
+                    {lang === "ms" ? "Tambah ke Senarai" : "Add to List"}
+                  </button>
+                </form>
+              </div>
             </div>
           ) : (
             <>
@@ -1009,6 +1281,134 @@ export default function MedicineStockPage() {
               </section>
             </>
           )}
+
+          {/* Rekod Tarikh Kemaskini & Pengambilan Stok */}
+          {(() => {
+            const visibleMovements =
+              session.role === "branch" && loggedInBranch
+                ? stockMovements.filter((m) => m.branchId === loggedInBranch.id)
+                : stockMovements;
+
+            return (
+              <section className="rounded-2xl border border-slate-300 border-t-4 border-t-slate-700 bg-white shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-xl border-b border-slate-300 bg-gradient-to-r from-slate-100 via-slate-50 to-white px-5 py-4">
+                  <div>
+                    <h2 className="text-base font-bold text-slate-900">
+                      {lang === "ms"
+                        ? "Rekod Tarikh Kemaskini & Pengambilan Ubat"
+                        : "Stock Update Date & Dispense / Taken Log"}
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      {lang === "ms"
+                        ? "Setiap kemaskini stok, ubat ditambah, atau ubat diambil (kaunter/doktor) direkodkan bersama tarikh, masa dan nama staf."
+                        : "Every stock update, new medicine added, or medicine taken (counter/doctor) is recorded with date, time, and staff name."}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-bold text-slate-700">
+                    {visibleMovements.length}{" "}
+                    {lang === "ms" ? "rekod" : "records"}
+                  </span>
+                </div>
+
+                {visibleMovements.length === 0 ? (
+                  <div className="p-6 text-center text-xs text-slate-500">
+                    {lang === "ms"
+                      ? "Belum ada rekod pengambilan atau kemaskini stok direkodkan hari ini."
+                      : "No stock updates or dispense records logged yet."}
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-300 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          <th className="px-4 py-3">
+                            {lang === "ms" ? "Tarikh & Masa" : "Date & Time"}
+                          </th>
+                          {session.role === "hq" && (
+                            <th className="px-4 py-3">
+                              {lang === "ms" ? "Cawangan" : "Branch"}
+                            </th>
+                          )}
+                          <th className="px-4 py-3">
+                            {lang === "ms" ? "Nama Ubat" : "Medicine"}
+                          </th>
+                          <th className="px-4 py-3">
+                            {lang === "ms" ? "Jenis Rekod" : "Action"}
+                          </th>
+                          <th className="px-4 py-3">
+                            {lang === "ms" ? "Kuantiti & Baki" : "Qty & Balance"}
+                          </th>
+                          <th className="px-4 py-3">
+                            {lang === "ms"
+                              ? "Direkod Oleh & Catatan"
+                              : "Recorded By & Note"}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {visibleMovements.slice(0, 30).map((mv) => (
+                          <tr key={mv.id} className="hover:bg-slate-50/70">
+                            <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] font-semibold text-slate-700">
+                              {mv.dateTime}
+                            </td>
+                            {session.role === "hq" && (
+                              <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-teal-700">
+                                {mv.branchCode}
+                              </td>
+                            )}
+                            <td className="px-4 py-3 font-semibold text-slate-900">
+                              {mv.medicineName}
+                            </td>
+                            <td className="px-4 py-3">
+                              <span
+                                className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                                  mv.actionType === "taken"
+                                    ? "bg-amber-50 text-amber-800 ring-1 ring-amber-300"
+                                    : mv.actionType === "added"
+                                      ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-300"
+                                      : "bg-sky-50 text-sky-700 ring-1 ring-sky-300"
+                                }`}
+                              >
+                                {mv.actionType === "taken"
+                                  ? lang === "ms"
+                                    ? "Diambil"
+                                    : "Taken"
+                                  : mv.actionType === "added"
+                                    ? lang === "ms"
+                                      ? "Stok Baru"
+                                      : "Added"
+                                    : lang === "ms"
+                                      ? "Dikemaskini"
+                                      : "Updated"}
+                              </span>
+                            </td>
+                            <td className="whitespace-nowrap px-4 py-3">
+                              <span className="font-bold text-slate-900">
+                                {mv.actionType === "taken" ? "-" : ""}
+                                {mv.quantityChanged} {mv.unit}
+                              </span>
+                              <span className="ml-1.5 text-slate-500">
+                                ({lang === "ms" ? "Baki" : "Left"}:{" "}
+                                {mv.remainingBalance} {mv.unit})
+                              </span>
+                            </td>
+                            <td className="px-4 py-3">
+                              <div className="font-semibold text-slate-800">
+                                {mv.actorName}
+                              </div>
+                              <div className="text-[11px] text-slate-500">
+                                {mv.note}
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            );
+          })()}
         </main>
       </div>
     </div>
